@@ -81,7 +81,7 @@ class CheckoutController extends Controller
             ])->values()->all();
 
             $zone = $request->input('delivery_zone');
-            $zone = array_key_exists($zone, Order::DELIVERY_CHARGES) ? $zone : null;
+            $zone = array_key_exists($zone, Order::allDeliveryCharges()) ? $zone : null;
 
             AbandonedCheckout::updateOrCreate(
                 ['session_id' => Session::getId()],
@@ -120,7 +120,7 @@ class CheckoutController extends Controller
             'customer_phone' => 'required|string|max:20',
             'customer_address' => 'required|string',
             'customer_note' => 'nullable|string',
-            'delivery_zone' => 'required|in:inside_dhaka,near_dhaka,outside_dhaka',
+            'delivery_zone' => ['required', Rule::in(array_keys(Order::deliveryCharges()))],
             'payment_method' => ['required', Rule::in(array_keys($paymentMethods))],
         ];
 
@@ -177,7 +177,7 @@ class CheckoutController extends Controller
         }
 
         $subTotal = collect($cart)->sum(fn ($item) => $item['price'] * $item['quantity']);
-        $deliveryCharge = Order::DELIVERY_CHARGES[$validated['delivery_zone']];
+        $deliveryCharge = Order::deliveryCharges()[$validated['delivery_zone']];
         $total = $subTotal + $deliveryCharge;
 
         $order = DB::transaction(function () use ($validated, $cart, $subTotal, $deliveryCharge, $total, $request, $isMobilePayment) {

@@ -71,6 +71,14 @@ class StoreSettings extends Page
             'sslcommerz_store_id' => Setting::get('sslcommerz_store_id'),
             'sslcommerz_store_password' => Setting::get('sslcommerz_store_password'),
 
+            'bank_enabled' => (bool) Setting::get('bank_enabled', false),
+            'bank_details' => Setting::get('bank_details'),
+            'delivery_outside_dhaka_enabled' => (bool) Setting::get('delivery_outside_dhaka_enabled', true),
+            'delivery_outside_dhaka_charge' => Setting::get('delivery_outside_dhaka_charge', 150),
+            'delivery_near_dhaka_enabled' => (bool) Setting::get('delivery_near_dhaka_enabled', true),
+            'delivery_near_dhaka_charge' => Setting::get('delivery_near_dhaka_charge', 100),
+            'delivery_inside_dhaka_enabled' => (bool) Setting::get('delivery_inside_dhaka_enabled', true),
+            'delivery_inside_dhaka_charge' => Setting::get('delivery_inside_dhaka_charge', 80),
             // Manual mobile banking (bKash / Nagad / Rocket)
             'bkash_enabled' => (bool) Setting::get('bkash_enabled', false),
             'bkash_number' => Setting::get('bkash_number'),
@@ -251,6 +259,17 @@ class StoreSettings extends Page
                     'payment' => Forms\Components\Tabs\Tab::make('পেমেন্ট গেটওয়ে')
                         ->icon('heroicon-o-credit-card')
                         ->schema([
+                            Forms\Components\Section::make('🚚 ডেলিভারি চার্জ')
+                                ->description('প্রতিটি এলাকার চার্জ নিজে ঠিক করুন। যে এলাকায় ডেলিভারি দেবেন না, সেটার সুইচ বন্ধ করুন — চেকআউটে দেখাবে না।')
+                                ->schema([
+                                    Forms\Components\Toggle::make('delivery_outside_dhaka_enabled')->label('ঢাকার বাহিরে')->default(true),
+                                    Forms\Components\TextInput::make('delivery_outside_dhaka_charge')->label('চার্জ (৳)')->numeric()->minValue(0)->default(150),
+                                    Forms\Components\Toggle::make('delivery_near_dhaka_enabled')->label('ঢাকার পার্শ্ববর্তী')->default(true),
+                                    Forms\Components\TextInput::make('delivery_near_dhaka_charge')->label('চার্জ (৳)')->numeric()->minValue(0)->default(100),
+                                    Forms\Components\Toggle::make('delivery_inside_dhaka_enabled')->label('ঢাকার ভিতরে')->default(true),
+                                    Forms\Components\TextInput::make('delivery_inside_dhaka_charge')->label('চার্জ (৳)')->numeric()->minValue(0)->default(80),
+                                ])->columns(2)->columnSpanFull(),
+
                             Forms\Components\Toggle::make('cod_enabled')->label('Cash on Delivery (COD)')->default(true)->columnSpanFull(),
 
                             Forms\Components\Section::make('মোবাইল ব্যাংকিং (ম্যানুয়াল — bKash / Nagad / Rocket)')
@@ -273,6 +292,14 @@ class StoreSettings extends Page
                                     Forms\Components\Select::make('rocket_type')->label('নম্বরের ধরন')
                                         ->options(['send_money' => 'Send Money (পার্সোনাল)', 'payment' => 'Payment (মার্চেন্ট)'])
                                         ->default('send_money')->native(false),
+                                ])->columns(2)->columnSpanFull(),
+
+                            Forms\Components\Section::make('🏦 ব্যাংক ট্রান্সফার (ম্যানুয়াল)')
+                                ->description('কাস্টমার আপনার ব্যাংক অ্যাকাউন্টে টাকা পাঠিয়ে ট্রানজেকশন আইডি ও প্রেরকের তথ্য দেবে। অ্যাকাউন্টের বিবরণ না দিলে এটা চেকআউটে দেখাবে না।')
+                                ->schema([
+                                    Forms\Components\Toggle::make('bank_enabled')->label('ব্যাংক ট্রান্সফার চালু করুন')->columnSpanFull(),
+                                    Forms\Components\Textarea::make('bank_details')->label('অ্যাকাউন্টের বিবরণ')->rows(4)->columnSpanFull()
+                                        ->placeholder("ব্যাংক: ডাচ-বাংলা ব্যাংক\nঅ্যাকাউন্ট নাম: আপনার নাম\nঅ্যাকাউন্ট নম্বর: 1234567890\nশাখা: ধানমন্ডি"),
                                 ])->columns(2)->columnSpanFull(),
 
                             Forms\Components\Section::make('SSLCommerz (অটো গেটওয়ে — এখনো চালু হয়নি)')

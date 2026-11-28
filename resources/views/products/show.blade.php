@@ -181,7 +181,7 @@
             @endif
 
             <table class="w-full text-sm">
-                @foreach(\App\Models\Order::DELIVERY_CHARGES as $zone => $charge)
+                @foreach(\App\Models\Order::deliveryCharges() as $zone => $charge)
                     <tr class="border-b last:border-b-0">
                         <td class="py-2.5 pr-3">{{ $zoneLabels[$zone] ?? $zone }}</td>
                         <td class="py-2.5 text-right font-bold">৳ {{ number_format($charge, 0) }}</td>

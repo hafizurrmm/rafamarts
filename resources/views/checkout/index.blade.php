@@ -7,6 +7,9 @@
 
     @php
         $subTotal = collect($cart)->sum(fn ($item) => $item['price'] * $item['quantity']);
+        $zones = \App\Models\Order::deliveryCharges();
+        $zoneSel = array_key_exists(old('delivery_zone'), $zones) ? old('delivery_zone') : array_key_first($zones);
+        $firstCharge = $zones[$zoneSel];
     @endphp
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
@@ -62,21 +65,13 @@
                 <div>
                     <label class="block text-sm font-medium mb-2">কুরিয়ার চার্জ</label>
                     <div class="space-y-2">
-                        <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
-                            <input type="radio" name="delivery_zone" value="outside_dhaka" checked class="accent-green-600 w-5 h-5 shrink-0">
-                            <span class="flex-1 text-sm sm:text-base">ঢাকার বাহিরে</span>
-                            <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳150</span>
-                        </label>
-                        <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border bg-gray-100 has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
-                            <input type="radio" name="delivery_zone" value="near_dhaka" class="accent-green-600 w-5 h-5 shrink-0">
-                            <span class="flex-1 text-sm sm:text-base">ঢাকার পার্শ্ববর্তী</span>
-                            <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳100</span>
-                        </label>
-                        <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border bg-gray-100 has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
-                            <input type="radio" name="delivery_zone" value="inside_dhaka" class="accent-green-600 w-5 h-5 shrink-0">
-                            <span class="flex-1 text-sm sm:text-base">ঢাকার ভিতরে</span>
-                            <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳80</span>
-                        </label>
+                        @foreach($zones as $zk => $zc)
+                            <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border {{ $zk === $zoneSel ? '' : 'bg-gray-100 ' }}has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
+                                <input type="radio" name="delivery_zone" value="{{ $zk }}" @checked($zk === $zoneSel) class="accent-green-600 w-5 h-5 shrink-0">
+                                <span class="flex-1 text-sm sm:text-base">{{ \App\Models\Order::ZONE_LABELS[$zk] }}</span>
+                                <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳{{ number_format($zc, 0) }}</span>
+                            </label>
+                        @endforeach
                     </div>
                 </div>
 
@@ -100,12 +95,15 @@
 
                         {{-- bKash/Nagad/Rocket বাছলে নম্বর ও TrxID এর ঘর দেখায় (JS নিচে) --}}
                         <div id="payment-box" class="hidden mt-3 border border-yellow-300 rounded p-4 bg-yellow-50 text-sm space-y-3">
-                            <p>
+                            <p id="pay-intro-bank" class="hidden">
+                                নিচের ব্যাংক অ্যাকাউন্টে <span class="font-bold text-red-600">৳ <span id="pay-amount-bank"></span></span> টাকা ট্রান্সফার করুন:
+                            </p>
+                            <p id="pay-intro">
                                 আপনার <span class="font-bold" id="pay-label"></span> থেকে
                                 <span class="font-bold" id="pay-type"></span> করে
                                 <span class="font-bold text-red-600">৳ <span id="pay-amount"></span></span> টাকা এই নম্বরে পাঠান:
                             </p>
-                            <p class="text-xl font-bold select-all" id="pay-number"></p>
+                            <p class="text-xl font-bold select-all whitespace-pre-line" id="pay-number"></p>
 
                             <div>
                                 <label class="block text-sm font-medium mb-1">যে নম্বর থেকে টাকা পাঠিয়েছেন <span class="text-red-500">*</span></label>
@@ -176,11 +174,11 @@
                 </div>
                 <div class="flex justify-between">
                     <span>Delivery Charges</span>
-                    <span id="delivery-charge-label">150 টাকা</span>
+                    <span id="delivery-charge-label">{{ number_format($firstCharge, 0) }} টাকা</span>
                 </div>
                 <div class="flex justify-between text-red-600 font-bold text-base border-t pt-2">
                     <span>Total Amount</span>
-                    <span id="sum-total">{{ number_format($subTotal + 150, 0) }} টাকা</span>
+                    <span id="sum-total">{{ number_format($subTotal + $firstCharge, 0) }} টাকা</span>
                 </div>
             </div>
         </div>
@@ -188,7 +186,7 @@
 
     <script>
         let subTotal = {{ $subTotal }};
-        const charges = { outside_dhaka: 150, near_dhaka: 100, inside_dhaka: 80 };
+        const charges = @json($zones);
         const fmt = n => Math.round(n).toLocaleString('en-US');
         const csrf = '{{ csrf_token() }}';
         const cartUrl = '{{ route('cart.index') }}';
@@ -197,7 +195,7 @@
 
         function curCharge() {
             const z = document.querySelector('input[name="delivery_zone"]:checked');
-            return z ? charges[z.value] : 150;
+            return z ? (charges[z.value] || 0) : 0;
         }
 
         function renderTotals() {
@@ -265,7 +263,12 @@
             document.getElementById('pay-label').innerText = selected.dataset.label;
             document.getElementById('pay-type').innerText = selected.dataset.type;
             document.getElementById('pay-number').innerText = selected.dataset.number;
-            document.getElementById('pay-amount').innerText = fmt(subTotal + charges[zone.value]);
+            const amt = fmt(subTotal + (charges[zone.value] || 0));
+            document.getElementById('pay-amount').innerText = amt;
+            document.getElementById('pay-amount-bank').innerText = amt;
+            const isBank = selected.dataset.type === 'Bank Transfer';
+            document.getElementById('pay-intro').classList.toggle('hidden', isBank);
+            document.getElementById('pay-intro-bank').classList.toggle('hidden', !isBank);
         }
 
         document.querySelectorAll('input[name="payment_method"], input[name="delivery_zone"]')

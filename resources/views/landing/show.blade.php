@@ -168,12 +168,16 @@
 
                 <div>
                     <div class="text-sm font-semibold mb-2">ডেলিভারি এলাকা</div>
-                    @php $zone = old('delivery_zone', 'outside_dhaka'); @endphp
+                    @php
+                        $zonesAvail = \App\Models\Order::deliveryCharges();
+                        $zone = array_key_exists(old('delivery_zone'), $zonesAvail) ? old('delivery_zone') : array_key_first($zonesAvail);
+                    @endphp
                     <div class="grid gap-2">
-                        @foreach(['inside_dhaka' => 'ঢাকা শহরের ভেতরে', 'near_dhaka' => 'ঢাকার আশেপাশে', 'outside_dhaka' => 'ঢাকার বাইরে'] as $k => $label)
+                        @foreach($zonesAvail as $k => $chg)
+                            @php $label = \App\Models\Order::ZONE_LABELS[$k]; @endphp
                             <label class="flex items-center justify-between border rounded-xl px-4 py-3 cursor-pointer">
                                 <span class="flex items-center gap-2"><input type="radio" name="delivery_zone" value="{{ $k }}" @checked($zone === $k) class="accent-green-600"> {{ $label }}</span>
-                                <span class="text-sm text-gray-600">৳ {{ \App\Models\Order::DELIVERY_CHARGES[$k] }}</span>
+                                <span class="text-sm text-gray-600">৳ {{ number_format($chg, 0) }}</span>
                             </label>
                         @endforeach
                     </div>
@@ -192,8 +196,8 @@
                             @endforeach
                         </div>
                         <div id="pay-box" class="hidden mt-3 border border-yellow-300 rounded-xl p-4 bg-yellow-50 text-sm space-y-3">
-                            <p>নিচের নম্বরে <strong id="pay-type"></strong> করুন:</p>
-                            <p class="text-xl font-bold select-all" id="pay-number"></p>
+                            <p>নিচের <span id="pay-where">নম্বরে</span> <strong id="pay-type"></strong> করুন:</p>
+                            <p class="text-xl font-bold select-all whitespace-pre-line" id="pay-number"></p>
                             <input name="payment_sender_number" value="{{ old('payment_sender_number') }}" class="w-full border rounded-xl px-4 py-2.5" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন">
                             <input name="payment_trx_id" value="{{ old('payment_trx_id') }}" class="w-full border rounded-xl px-4 py-2.5 uppercase" placeholder="Transaction ID (TrxID)">
                         </div>
@@ -229,13 +233,13 @@
     <script>
         (function () {
             const price = {{ (float) $product->price }};
-            const charges = { inside_dhaka: 80, near_dhaka: 100, outside_dhaka: 150 };
+            const charges = @json(\App\Models\Order::deliveryCharges());
             const qty = document.getElementById('lp-qty');
             const fmt = n => Math.round(n).toLocaleString('en-US');
             function calc() {
                 const q = Math.max(1, Math.min(20, parseInt(qty.value || '1', 10) || 1));
                 const z = document.querySelector('input[name="delivery_zone"]:checked');
-                const del = charges[z ? z.value : 'outside_dhaka'] || 0;
+                const del = charges[z ? z.value : Object.keys(charges)[0]] || 0;
                 document.getElementById('s-sub').textContent = fmt(price * q);
                 document.getElementById('s-del').textContent = fmt(del);
                 document.getElementById('s-total').textContent = fmt(price * q + del);
@@ -256,6 +260,7 @@
                 if (mobile) {
                     document.getElementById('pay-number').textContent = sel.dataset.number;
                     document.getElementById('pay-type').textContent = sel.dataset.type || 'Send Money';
+                    const w = document.getElementById('pay-where'); if (w) w.textContent = sel.dataset.type === 'Bank Transfer' ? 'ব্যাংক অ্যাকাউন্টে' : 'নম্বরে';
                 }
             }
             document.querySelectorAll('input[name="payment_method"]').forEach(r => r.addEventListener('change', pay));

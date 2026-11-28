@@ -36,10 +36,11 @@ class Order extends Model
         'bkash' => 'bKash',
         'nagad' => 'Nagad',
         'rocket' => 'Rocket',
+        'bank' => 'ব্যাংক ট্রান্সফার',
     ];
 
     // ম্যানুয়াল (TrxID দিয়ে যাচাই করা) মোবাইল ব্যাংকিং মেথড
-    public const MOBILE_PAYMENT_METHODS = ['bkash', 'nagad', 'rocket'];
+    public const MOBILE_PAYMENT_METHODS = ['bkash', 'nagad', 'rocket', 'bank'];
 
     /**
      * চেকআউটে এই মুহূর্তে কোন কোন পেমেন্ট মেথড দেখাবে (Store Settings অনুযায়ী)।
@@ -60,7 +61,8 @@ class Order extends Model
                 continue;
             }
 
-            $number = trim((string) Setting::get("{$key}_number"));
+            // ব্যাংকে "নম্বর" এর জায়গায় অ্যাকাউন্টের পুরো বিবরণ (একাধিক লাইন) থাকে
+            $number = trim((string) Setting::get($key === 'bank' ? 'bank_details' : "{$key}_number"));
 
             if ($number === '') {
                 continue; // নম্বর না থাকলে কাস্টমার কোথায় টাকা পাঠাবে? তাই দেখাবো না
@@ -69,7 +71,9 @@ class Order extends Model
             $methods[$key] = [
                 'label' => self::PAYMENT_LABELS[$key],
                 'number' => $number,
-                'type' => Setting::get("{$key}_type", 'send_money') === 'payment' ? 'Payment' : 'Send Money',
+                'type' => $key === 'bank'
+                    ? 'Bank Transfer'
+                    : (Setting::get("{$key}_type", 'send_money') === 'payment' ? 'Payment' : 'Send Money'),
             ];
         }
 
@@ -92,6 +96,34 @@ class Order extends Model
         'near_dhaka' => 100,
         'outside_dhaka' => 150,
     ];
+
+    /** ডেলিভারি জোনের লেবেল */
+    public const ZONE_LABELS = [
+        'outside_dhaka' => 'ঢাকার বাহিরে',
+        'near_dhaka' => 'ঢাকার পার্শ্ববর্তী',
+        'inside_dhaka' => 'ঢাকার ভিতরে',
+    ];
+
+    /** সব জোন ও চার্জ (সেটিংস অনুযায়ী) — পুরনো অর্ডার/অসম্পূর্ণ চেকআউট মেলানোর জন্য */
+    public static function allDeliveryCharges(): array
+    {
+        $out = [];
+        foreach (self::DELIVERY_CHARGES as $zone => $default) {
+            $v = Setting::get("delivery_{$zone}_charge");
+            $out[$zone] = ($v === null || $v === '') ? $default : (float) $v;
+        }
+
+        return $out;
+    }
+
+    /** চেকআউটে যেসব জোন চালু আছে => চার্জ। সব বন্ধ থাকলে সবগুলো চালু ধরা হয় */
+    public static function deliveryCharges(): array
+    {
+        $all = self::allDeliveryCharges();
+        $on = array_filter($all, fn ($c, $zone) => (bool) Setting::get("delivery_{$zone}_enabled", true), ARRAY_FILTER_USE_BOTH);
+
+        return $on ?: $all;
+    }
 
     protected static function booted(): void
     {
