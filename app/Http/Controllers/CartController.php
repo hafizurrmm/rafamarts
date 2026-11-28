@@ -94,14 +94,22 @@ class CartController extends Controller
             Session::put(self::SESSION_KEY, $cart);
         }
 
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'quantity' => (int) ($cart[$productId]['quantity'] ?? 0)]);
+        }
+
         return back();
     }
 
-    public function remove(int $productId)
+    public function remove(Request $request, int $productId)
     {
         $cart = $this->getCart();
         unset($cart[$productId]);
         Session::put(self::SESSION_KEY, $cart);
+
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'count' => count($cart)]);
+        }
 
         return back()->with('success', 'প্রোডাক্টটি কার্ট থেকে সরানো হয়েছে।');
     }

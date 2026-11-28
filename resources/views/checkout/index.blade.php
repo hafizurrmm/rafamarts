@@ -9,7 +9,7 @@
         $subTotal = collect($cart)->sum(fn ($item) => $item['price'] * $item['quantity']);
     @endphp
 
-    <div class="grid md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
 
         {{-- Left: customer form (matches screenshot 1) --}}
         <div class="bg-white rounded-lg shadow-sm p-6">
@@ -62,20 +62,20 @@
                 <div>
                     <label class="block text-sm font-medium mb-2">কুরিয়ার চার্জ</label>
                     <div class="space-y-2">
-                        <label class="flex items-center justify-between px-4 py-3 rounded cursor-pointer border
-                                      has-[:checked]:bg-green-600 has-[:checked]:text-white">
-                            <span>ঢাকার বাহিরে ১৫০ টাকা</span>
-                            <input type="radio" name="delivery_zone" value="outside_dhaka" checked class="accent-green-600">
+                        <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
+                            <input type="radio" name="delivery_zone" value="outside_dhaka" checked class="accent-green-600 w-5 h-5 shrink-0">
+                            <span class="flex-1 text-sm sm:text-base">ঢাকার বাহিরে</span>
+                            <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳150</span>
                         </label>
-                        <label class="flex items-center justify-between px-4 py-3 rounded cursor-pointer border bg-gray-100
-                                      has-[:checked]:bg-green-600 has-[:checked]:text-white">
-                            <span>ঢাকার পার্শ্ববর্তী ১০০ টাকা</span>
-                            <input type="radio" name="delivery_zone" value="near_dhaka" class="accent-green-600">
+                        <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border bg-gray-100 has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
+                            <input type="radio" name="delivery_zone" value="near_dhaka" class="accent-green-600 w-5 h-5 shrink-0">
+                            <span class="flex-1 text-sm sm:text-base">ঢাকার পার্শ্ববর্তী</span>
+                            <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳100</span>
                         </label>
-                        <label class="flex items-center justify-between px-4 py-3 rounded cursor-pointer border bg-gray-100
-                                      has-[:checked]:bg-green-600 has-[:checked]:text-white">
-                            <span>ঢাকার ভিতরে ৮০ টাকা</span>
-                            <input type="radio" name="delivery_zone" value="inside_dhaka" class="accent-green-600">
+                        <label class="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer border bg-gray-100 has-[:checked]:bg-green-600 has-[:checked]:text-white has-[:checked]:border-green-600">
+                            <input type="radio" name="delivery_zone" value="inside_dhaka" class="accent-green-600 w-5 h-5 shrink-0">
+                            <span class="flex-1 text-sm sm:text-base">ঢাকার ভিতরে</span>
+                            <span class="font-bold text-base sm:text-lg whitespace-nowrap" style="font-family:Arial,Helvetica,sans-serif">৳80</span>
                         </label>
                     </div>
                 </div>
@@ -132,62 +132,119 @@
             </form>
         </div>
 
-        {{-- Right: order summary (matches screenshot 1) --}}
-        <div class="bg-white rounded-lg shadow-sm p-6">
-            <table class="w-full text-sm mb-4">
-                <thead class="text-left border-b">
-                    <tr>
-                        <th class="py-2">Product</th>
-                        <th class="py-2">Price</th>
-                        <th class="py-2">Quantity</th>
-                        <th class="py-2">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($cart as $item)
-                        <tr class="border-b">
-                            <td class="py-3 flex items-center gap-2">
-                                <img src="{{ $item['image'] }}" class="w-10 h-10 object-cover rounded">
-                                {{ $item['name'] }}
-                            </td>
-                            <td class="py-3">৳ {{ number_format($item['price'], 2) }}</td>
-                            <td class="py-3">{{ $item['quantity'] }}</td>
-                            <td class="py-3">৳ {{ number_format($item['price'] * $item['quantity'], 0) }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+        {{-- Right: order summary (মোবাইল-ফ্রেন্ডলি কার্ড, পরিমাণ + / − সহ) --}}
+        <div class="bg-white rounded-lg shadow-sm p-4 sm:p-6 self-start" id="order-summary">
+            <h2 class="font-bold text-base mb-3">আপনার অর্ডার</h2>
 
-            <div class="space-y-2 text-sm">
+            <div id="cart-rows" class="space-y-3">
+                @foreach($cart as $item)
+                    <div class="cart-row border rounded-lg p-3" data-id="{{ $item['id'] }}" data-price="{{ $item['price'] }}">
+                        <div class="flex items-center gap-3 pb-2 border-b">
+                            <img src="{{ $item['image'] }}" alt="" class="w-14 h-14 object-cover rounded shrink-0">
+                            <div class="font-medium text-sm leading-snug min-w-0">{{ $item['name'] }}</div>
+                        </div>
+                        <div class="flex justify-between items-center py-2 text-sm border-b">
+                            <span class="text-gray-500">Price</span>
+                            <span class="font-semibold">{{ number_format($item['price'], 2) }} টাকা</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 text-sm border-b">
+                            <span class="text-gray-500">Quantity</span>
+                            <div class="inline-flex items-stretch rounded overflow-hidden border">
+                                <button type="button" class="q-minus w-9 h-9 bg-blue-600 text-white text-lg font-bold leading-none" aria-label="কমান">−</button>
+                                <input type="number" min="1" value="{{ $item['quantity'] }}" inputmode="numeric" class="q-input w-12 text-center border-0 focus:ring-0 focus:outline-none font-semibold">
+                                <button type="button" class="q-plus w-9 h-9 bg-blue-600 text-white text-lg font-bold leading-none" aria-label="বাড়ান">+</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center py-2 text-sm border-b">
+                            <span class="text-gray-500">Total</span>
+                            <span class="font-bold row-total">{{ number_format($item['price'] * $item['quantity'], 0) }} টাকা</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 text-sm">
+                            <span class="text-gray-500">Remove</span>
+                            <button type="button" class="row-remove text-gray-400 hover:text-red-600 p-1" aria-label="সরান">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.35 9m-4.78 0L9.26 9m9.97-3.21c.34.05.68.11 1.02.17m-1.02-.17L18.16 19.67a2.25 2.25 0 01-2.24 2.08H8.08a2.25 2.25 0 01-2.24-2.08L4.77 5.79m14.46 0a48.1 48.1 0 00-3.48-.4m-12 .57c.34-.06.68-.12 1.02-.17m0 0a48.11 48.11 0 013.48-.4m7.5 0v-.92c0-1.18-.91-2.16-2.09-2.2a51.96 51.96 0 00-3.32 0c-1.18.04-2.09 1.02-2.09 2.2v.92m7.5 0a48.67 48.67 0 00-7.5 0"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="space-y-2 text-sm mt-4">
                 <div class="flex justify-between">
                     <span>Sub-Total</span>
-                    <span>৳ {{ number_format($subTotal, 0) }} টাকা</span>
+                    <span id="sum-sub">{{ number_format($subTotal, 0) }} টাকা</span>
                 </div>
                 <div class="flex justify-between">
                     <span>Delivery Charges</span>
-                    <span id="delivery-charge-label">১৫০ টাকা</span>
+                    <span id="delivery-charge-label">150 টাকা</span>
                 </div>
                 <div class="flex justify-between text-red-600 font-bold text-base border-t pt-2">
                     <span>Total Amount</span>
-                    <span>৳ {{ number_format($subTotal + 150, 0) }} টাকা</span>
+                    <span id="sum-total">{{ number_format($subTotal + 150, 0) }} টাকা</span>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const subTotal = {{ $subTotal }};
+        let subTotal = {{ $subTotal }};
         const charges = { outside_dhaka: 150, near_dhaka: 100, inside_dhaka: 80 };
-        const labels = { outside_dhaka: '১৫০ টাকা', near_dhaka: '১০০ টাকা', inside_dhaka: '৮০ টাকা' };
+        const fmt = n => Math.round(n).toLocaleString('en-US');
+        const csrf = '{{ csrf_token() }}';
+        const cartUrl = '{{ route('cart.index') }}';
+        const upUrl = id => '{{ url('/cart/update') }}/' + id;
+        const rmUrl = id => '{{ url('/cart/remove') }}/' + id;
 
-        document.querySelectorAll('input[name="delivery_zone"]').forEach(radio => {
-            radio.addEventListener('change', function () {
-                const charge = charges[this.value];
-                document.getElementById('delivery-charge-label').innerText = labels[this.value];
-                document.querySelector('.text-red-600.font-bold.text-base span:last-child').innerText =
-                    '৳ ' + (subTotal + charge).toLocaleString() + ' টাকা';
+        function curCharge() {
+            const z = document.querySelector('input[name="delivery_zone"]:checked');
+            return z ? charges[z.value] : 150;
+        }
+
+        function renderTotals() {
+            const ch = curCharge();
+            document.getElementById('sum-sub').innerText = fmt(subTotal) + ' টাকা';
+            document.getElementById('delivery-charge-label').innerText = ch + ' টাকা';
+            document.getElementById('sum-total').innerText = fmt(subTotal + ch) + ' টাকা';
+            if (typeof syncPaymentBox === 'function') syncPaymentBox();
+        }
+
+        function recalcFromRows() {
+            subTotal = 0;
+            document.querySelectorAll('.cart-row').forEach(row => {
+                const q = Math.max(1, parseInt(row.querySelector('.q-input').value, 10) || 1);
+                const t = parseFloat(row.dataset.price) * q;
+                row.querySelector('.row-total').innerText = fmt(t) + ' টাকা';
+                subTotal += t;
+            });
+            renderTotals();
+        }
+
+        function saveQty(row, q) {
+            fetch(upUrl(row.dataset.id), {
+                method: 'PATCH', credentials: 'same-origin',
+                headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: JSON.stringify({ quantity: q })
+            }).catch(() => {});
+        }
+
+        document.querySelectorAll('.cart-row').forEach(row => {
+            const input = row.querySelector('.q-input');
+            const set = v => { input.value = Math.max(1, v || 1); recalcFromRows(); saveQty(row, parseInt(input.value, 10)); };
+            row.querySelector('.q-minus').addEventListener('click', () => set((parseInt(input.value, 10) || 1) - 1));
+            row.querySelector('.q-plus').addEventListener('click', () => set((parseInt(input.value, 10) || 1) + 1));
+            input.addEventListener('change', () => set(parseInt(input.value, 10)));
+            row.querySelector('.row-remove').addEventListener('click', () => {
+                fetch(rmUrl(row.dataset.id), {
+                    method: 'DELETE', credentials: 'same-origin',
+                    headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+                }).catch(() => {});
+                row.remove();
+                if (!document.querySelector('.cart-row')) { window.location.href = cartUrl; return; }
+                recalcFromRows();
             });
         });
+
+        document.querySelectorAll('input[name="delivery_zone"]').forEach(r => r.addEventListener('change', renderTotals));
 
         // --- bKash / Nagad / Rocket ম্যানুয়াল পেমেন্ট বক্স ---
         const payBox = document.getElementById('payment-box');
@@ -208,7 +265,7 @@
             document.getElementById('pay-label').innerText = selected.dataset.label;
             document.getElementById('pay-type').innerText = selected.dataset.type;
             document.getElementById('pay-number').innerText = selected.dataset.number;
-            document.getElementById('pay-amount').innerText = (subTotal + charges[zone.value]).toLocaleString();
+            document.getElementById('pay-amount').innerText = fmt(subTotal + charges[zone.value]);
         }
 
         document.querySelectorAll('input[name="payment_method"], input[name="delivery_zone"]')
