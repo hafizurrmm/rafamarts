@@ -49,7 +49,7 @@
         $secondaryColor = \App\Models\Setting::get('secondary_color', '#0f172a');
         $bodyBg = \App\Models\Setting::get('body_bg_color', '#f9fafb');
         if (! preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $bodyBg)) { $bodyBg = '#f9fafb'; }
-        $productImageHeight = \App\Models\Setting::get('product_image_height', '18rem');
+        $productImageHeight = \App\Models\Setting::get('product_image_height', 'auto');
         $productTitleSize = \App\Models\Setting::get('product_title_font_size', '0.875rem');
         $productPriceSize = \App\Models\Setting::get('product_price_font_size', '1rem');
         $productButtonSize = \App\Models\Setting::get('product_button_font_size', '0.875rem');

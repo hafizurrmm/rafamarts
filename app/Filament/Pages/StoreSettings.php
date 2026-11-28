@@ -119,7 +119,7 @@ class StoreSettings extends Page
             'primary_color' => Setting::get('primary_color', '#16a34a'),
             'secondary_color' => Setting::get('secondary_color', '#0f172a'),
             'body_bg_color' => Setting::get('body_bg_color', '#f9fafb'),
-            'product_image_height' => Setting::get('product_image_height', '18rem'),
+            'product_image_height' => Setting::get('product_image_height', 'auto'),
             'product_title_font_size' => Setting::get('product_title_font_size', '0.875rem'),
             'product_price_font_size' => Setting::get('product_price_font_size', '1rem'),
             'product_button_font_size' => Setting::get('product_button_font_size', '0.875rem'),
@@ -506,11 +506,12 @@ class StoreSettings extends Page
                             ])->columns(2),
 
                             Forms\Components\Section::make('প্রোডাক্ট কন্টেন্ট সাইজ (Typography)')
-                                ->description('প্রোডাক্ট কার্ডের ছবির উচ্চতা এবং লেখার সাইজ এখান থেকে নিয়ন্ত্রণ করুন। CSS ইউনিট সহ লিখুন, যেমন: 18rem, 0.875rem, 1rem')
+                                ->description('প্রোডাক্ট কার্ডের ছবির উচ্চতা এবং লেখার সাইজ এখান থেকে নিয়ন্ত্রণ করুন। CSS ইউনিট সহ লিখুন, যেমন: auto, 0.875rem, 1rem')
                                 ->schema([
                                     Forms\Components\TextInput::make('product_image_height')
                                         ->label('প্রোডাক্ট ছবির উচ্চতা')
-                                        ->placeholder('18rem'),
+                                        ->placeholder('auto')
+                                        ->helperText('auto = ছবির নিজের অনুপাতে (ডিফল্ট)। নির্দিষ্ট উচ্চতা চাইলে যেমন: 18rem'),
                                     Forms\Components\TextInput::make('product_title_font_size')
                                         ->label('প্রোডাক্টের নামের ফন্ট সাইজ')
                                         ->placeholder('0.875rem'),
