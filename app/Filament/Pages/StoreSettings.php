@@ -50,6 +50,10 @@ class StoreSettings extends Page
             'features_enabled' => (bool) Setting::get('features_enabled', true),
             'admin_theme' => \App\Support\Ui::adminTheme(),
             'ui_wishlist' => \App\Support\Ui::on('wishlist'),
+            'txt_search' => Setting::get('txt_search'),
+            'txt_call_order' => Setting::get('txt_call_order'),
+            'txt_track_order' => Setting::get('txt_track_order'),
+            'txt_track_short' => Setting::get('txt_track_short'),
             'ui_return_policy' => \App\Support\Ui::on('return_policy'),
             'btn_card_order' => Setting::get('btn_card_order'),
             'btn_add_cart' => Setting::get('btn_add_cart'),
@@ -178,6 +182,16 @@ class StoreSettings extends Page
                                     Forms\Components\Toggle::make('ui_categories')->label('ব্যানারের নিচের ক্যাটাগরি স্লাইডার')->inline(false),
                                     Forms\Components\Toggle::make('features_enabled')->label('ব্যানারের নিচের ফিচার স্ট্রিপ')->helperText('লেখা ও আইকন বদলাতে স্টোর ব্র্যান্ডিং ট্যাব দেখুন।')->inline(false),
                                     Forms\Components\Toggle::make('ui_flash_sale')->label('ফ্ল্যাশ সেল সেকশন')->inline(false),
+                                ]),
+
+                            Forms\Components\Section::make('সাইটের লেখা (টেক্সট)')
+                                ->description('হেডার, ফুটার ও মোবাইল মেনুর লেখা নিজের মতো বদলান। খালি রাখলে ডিফল্ট লেখা থাকবে।')
+                                ->columns(2)
+                                ->schema([
+                                    Forms\Components\TextInput::make('txt_search')->label('সার্চ বক্সের লেখা')->placeholder('পণ্য, ব্র্যান্ড এবং আরও খুঁজুন...'),
+                                    Forms\Components\TextInput::make('txt_call_order')->label('হেডারের কল লেখা (হটলাইনের উপরে)')->placeholder('অর্ডার করতে কল করুন'),
+                                    Forms\Components\TextInput::make('txt_track_order')->label('অর্ডার ট্র্যাক লেখা (ফুটার, ট্র্যাক পেজ)')->placeholder('অর্ডার ট্র্যাক করুন'),
+                                    Forms\Components\TextInput::make('txt_track_short')->label('মোবাইল মেনুর ট্র্যাক লেখা (ছোট)')->placeholder('অর্ডার ট্র্যাক'),
                                 ]),
                         ]),
 

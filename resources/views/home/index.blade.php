@@ -185,7 +185,7 @@
                 @endif
             </h2>
             <form action="{{ route('home') }}" method="GET">
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search..."
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="{{ \App\Models\Setting::get('txt_search') ?: 'Search...' }}"
                        class="border rounded px-3 py-1.5 text-sm">
             </form>
         </div>

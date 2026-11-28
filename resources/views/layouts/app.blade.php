@@ -156,7 +156,7 @@
             <form action="{{ route('home') }}" method="GET" class="flex-1 max-w-[32rem] hidden md:flex">
                 <div class="flex w-full rounded-xl border border-gray-300 bg-white overflow-hidden focus-within:ring-2 focus-within:border-transparent"
                      style="--tw-ring-color: var(--brand-primary)">
-                    <input type="text" name="q" value="{{ request('q') }}" placeholder="পণ্য, ব্র্যান্ড এবং আরও খুঁজুন..."
+                    <input type="text" name="q" value="{{ request('q') }}" placeholder="{{ \App\Models\Setting::get('txt_search') ?: 'পণ্য, ব্র্যান্ড এবং আরও খুঁজুন...' }}"
                            class="flex-1 min-w-0 px-4 py-2.5 text-gray-700 placeholder-gray-400 focus:outline-none bg-transparent">
                     <button type="submit" class="brand-bg text-white px-5 flex items-center justify-center hover:opacity-90" aria-label="সার্চ">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -172,7 +172,7 @@
                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hidden sm:flex items-center gap-2 text-sm hover:opacity-80">
                         <span class="w-10 h-10 rounded-full brand-bg text-white flex items-center justify-center shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></span>
                         <div>
-                            <div class="text-gray-500 leading-none">অর্ডার করতে কল করুন</div>
+                            <div class="text-gray-500 leading-none">{{ \App\Models\Setting::get('txt_call_order') ?: 'অর্ডার করতে কল করুন' }}</div>
                             <div class="text-black font-bold">{{ $hotline }}</div>
                         </div>
                     </a>
@@ -216,7 +216,7 @@
         {{-- মোবাইল সার্চ বার (ডেস্কটপে উপরের হেডারে আছে) --}}
         <form action="{{ route('home') }}" method="GET" class="md:hidden px-4 pb-3">
             <div class="flex w-full rounded-xl border border-gray-300 bg-white overflow-hidden">
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="পণ্য, ব্র্যান্ড এবং আরও খুঁজুন..."
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="{{ \App\Models\Setting::get('txt_search') ?: 'পণ্য, ব্র্যান্ড এবং আরও খুঁজুন...' }}"
                        class="flex-1 min-w-0 px-3 py-2 text-sm text-gray-700 placeholder-gray-400 focus:outline-none bg-transparent">
                 <button type="submit" class="brand-bg text-white px-4 flex items-center justify-center" aria-label="সার্চ">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -271,7 +271,7 @@
 
             <form action="{{ route('home') }}" method="GET" class="mt-4 mb-2">
                 <div class="flex items-center border border-gray-200 rounded">
-                    <input type="text" name="q" placeholder="সার্চ করুন.." class="flex-1 min-w-0 px-3 py-2.5 text-gray-700 placeholder-gray-400 focus:outline-none bg-transparent">
+                    <input type="text" name="q" placeholder="{{ \App\Models\Setting::get('txt_search') ?: 'সার্চ করুন..' }}" class="flex-1 min-w-0 px-3 py-2.5 text-gray-700 placeholder-gray-400 focus:outline-none bg-transparent">
                     <button type="submit" class="px-3 text-gray-700" aria-label="সার্চ">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
@@ -342,7 +342,7 @@
                 </nav>
             @endif
             @if(\App\Support\Ui::on('track'))
-                <div><a href="{{ route('track.show') }}" class="hover:text-white">📦 অর্ডার ট্র্যাক করুন</a></div>
+                <div><a href="{{ route('track.show') }}" class="hover:text-white">📦 {{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}</a></div>
             @endif
             @if($facebookUrl)
                 <div><a href="{{ $facebookUrl }}" target="_blank" class="hover:text-white">📘 Facebook Page</a></div>
@@ -388,7 +388,7 @@
             @if(\App\Support\Ui::on('track'))
             <a href="{{ route('track.show') }}" class="flex flex-col items-center gap-0.5 py-2 {{ request()->routeIs('track.*') ? 'brand-text' : '' }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
-                <span>অর্ডার ট্র্যাক</span>
+                <span>{{ \App\Models\Setting::get('txt_track_short') ?: 'অর্ডার ট্র্যাক' }}</span>
             </a>
             @endif
             @if(\App\Http\Controllers\CustomerAuthController::enabled())

@@ -45,7 +45,7 @@
             <p class="text-red-600 text-sm">অর্ডার আইডি ও ফোন নম্বর দুটোই সঠিকভাবে লিখুন।</p>
         @endif
         <button type="submit" class="w-full py-3 rounded-lg font-bold text-white shadow brand-bg hover:opacity-90">
-            🔍 অর্ডার ট্র্যাক করুন
+            🔍 {{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}
         </button>
     </form>
 

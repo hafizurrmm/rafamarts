@@ -28,7 +28,7 @@
         </div>
 
         @if(\App\Support\Ui::on('track'))
-        <a href="{{ route('track.show') }}" class="inline-block text-sm text-gray-600 underline mb-4">📦 অর্ডার ট্র্যাক করুন</a>
+        <a href="{{ route('track.show') }}" class="inline-block text-sm text-gray-600 underline mb-4">📦 {{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}</a>
         @endif<br>
         <a href="{{ route('home') }}" class="inline-block bg-green-600 text-white font-semibold px-6 py-2 rounded">
             আরও কেনাকাটা করুন
