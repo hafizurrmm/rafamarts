@@ -565,10 +565,10 @@ class StoreSettings extends Page
                                 ->description('প্রোডাক্ট কার্ড ও প্রোডাক্ট ডিটেইলস পেজের বাটনে যে লেখা দেখাবে। খালি রাখলে ডিফল্ট লেখা থাকবে।')
                                 ->schema([
                                     Forms\Components\TextInput::make('btn_card_order')->label('প্রোডাক্ট কার্ডের বাটন')->placeholder('অর্ডার করুন'),
-                                    Forms\Components\TextInput::make('btn_add_cart')->label('ডিটেইলস — কার্টে যোগ বাটন')->placeholder('ADD TO CART'),
-                                    Forms\Components\TextInput::make('btn_buy_now')->label('ডিটেইলস — এখনই কিনুন বাটন')->placeholder('BUY NOW'),
-                                    Forms\Components\TextInput::make('btn_whatsapp')->label('ডিটেইলস — WhatsApp বাটন')->placeholder('Order On WhatsApp'),
-                                    Forms\Components\TextInput::make('btn_call')->label('ডিটেইলস — কল বাটন')->placeholder('Call For Order'),
+                                    Forms\Components\TextInput::make('btn_add_cart')->label('ডিটেইলস — কার্টে যোগ বাটন')->placeholder('কার্টে যোগ করুন'),
+                                    Forms\Components\TextInput::make('btn_buy_now')->label('ডিটেইলস — এখনই কিনুন বাটন')->placeholder('অর্ডার করুন'),
+                                    Forms\Components\TextInput::make('btn_whatsapp')->label('ডিটেইলস — WhatsApp বাটন')->placeholder('হোয়াটসঅ্যাপে অর্ডার করুন'),
+                                    Forms\Components\TextInput::make('btn_call')->label('ডিটেইলস — কল বাটন')->placeholder('কল করে অর্ডার করুন'),
                                 ])->columns(3),
 
                             Forms\Components\Section::make('প্রোডাক্ট ডিটেইলস পেজ')
