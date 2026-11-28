@@ -197,9 +197,9 @@
     {{-- নিচে বড় বর্ণনা ও রিটার্ন পলিসি ট্যাব --}}
     <div class="mt-8" id="product-tabs">
         <div class="flex gap-1" role="tablist">
-            <button type="button" data-tab="desc" role="tab" class="ptab brand-bg text-white px-5 py-2.5 font-semibold border brand-border rounded-t">Description</button>
+            <button type="button" data-tab="desc" role="tab" class="ptab brand-bg text-white px-5 py-2.5 font-semibold border brand-border rounded-t">{{ \App\Models\Setting::get('txt_tab_desc') ?: 'বর্ণনা' }}</button>
             @if(\App\Support\Ui::on('return_policy'))
-                <button type="button" data-tab="return" role="tab" class="ptab bg-white text-gray-800 px-5 py-2.5 font-semibold border rounded-t">Return Policy</button>
+                <button type="button" data-tab="return" role="tab" class="ptab bg-white text-gray-800 px-5 py-2.5 font-semibold border rounded-t">{{ \App\Models\Setting::get('txt_tab_return') ?: 'রিটার্ন পলিসি' }}</button>
             @endif
         </div>
         <div class="bg-white border rounded-b rounded-tr p-5 md:p-6">

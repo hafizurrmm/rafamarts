@@ -54,6 +54,8 @@ class StoreSettings extends Page
             'txt_call_order' => Setting::get('txt_call_order'),
             'txt_track_order' => Setting::get('txt_track_order'),
             'txt_track_short' => Setting::get('txt_track_short'),
+            'txt_tab_desc' => Setting::get('txt_tab_desc'),
+            'txt_tab_return' => Setting::get('txt_tab_return'),
             'ui_return_policy' => \App\Support\Ui::on('return_policy'),
             'btn_card_order' => Setting::get('btn_card_order'),
             'btn_add_cart' => Setting::get('btn_add_cart'),
@@ -587,6 +589,8 @@ class StoreSettings extends Page
 
                             Forms\Components\Section::make('প্রোডাক্ট ডিটেইলস পেজ')
                                 ->schema([
+                                    Forms\Components\TextInput::make('txt_tab_desc')->label('বর্ণনা ট্যাবের লেখা')->placeholder('বর্ণনা'),
+                                    Forms\Components\TextInput::make('txt_tab_return')->label('রিটার্ন পলিসি ট্যাবের লেখা')->placeholder('রিটার্ন পলিসি'),
                                     Forms\Components\Toggle::make('ui_return_policy')
                                         ->label('Return Policy ট্যাব দেখান')
                                         ->helperText('বন্ধ করলে প্রোডাক্ট পেজে শুধু Description ট্যাব থাকবে।')
