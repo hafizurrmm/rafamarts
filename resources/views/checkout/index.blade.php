@@ -148,9 +148,9 @@
                         <div class="flex justify-between items-center py-2 text-sm border-b">
                             <span class="text-gray-500">Quantity</span>
                             <div class="inline-flex items-stretch rounded overflow-hidden border">
-                                <button type="button" class="q-minus w-9 h-9 bg-blue-600 text-white text-lg font-bold leading-none" aria-label="কমান">−</button>
+                                <button type="button" class="q-minus brand-bg w-9 h-9 text-white text-lg font-bold leading-none" aria-label="কমান">−</button>
                                 <input type="number" min="1" value="{{ $item['quantity'] }}" inputmode="numeric" class="q-input w-12 text-center border-0 focus:ring-0 focus:outline-none font-semibold">
-                                <button type="button" class="q-plus w-9 h-9 bg-blue-600 text-white text-lg font-bold leading-none" aria-label="বাড়ান">+</button>
+                                <button type="button" class="q-plus brand-bg w-9 h-9 text-white text-lg font-bold leading-none" aria-label="বাড়ান">+</button>
                             </div>
                         </div>
                         <div class="flex justify-between items-center py-2 text-sm border-b">
