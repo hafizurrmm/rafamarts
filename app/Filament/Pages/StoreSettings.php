@@ -50,6 +50,12 @@ class StoreSettings extends Page
             'features_enabled' => (bool) Setting::get('features_enabled', true),
             'admin_theme' => \App\Support\Ui::adminTheme(),
             'ui_wishlist' => \App\Support\Ui::on('wishlist'),
+            'ui_return_policy' => \App\Support\Ui::on('return_policy'),
+            'btn_card_order' => Setting::get('btn_card_order'),
+            'btn_add_cart' => Setting::get('btn_add_cart'),
+            'btn_buy_now' => Setting::get('btn_buy_now'),
+            'btn_whatsapp' => Setting::get('btn_whatsapp'),
+            'btn_call' => Setting::get('btn_call'),
             'ui_cart' => \App\Support\Ui::on('cart'),
             'ui_track' => \App\Support\Ui::on('track'),
             'ui_categories' => \App\Support\Ui::on('categories'),
@@ -137,7 +143,7 @@ class StoreSettings extends Page
     /** এই পেজে কোন কোন ট্যাব দেখাবে (সাবক্লাস পেজগুলো নিজের ট্যাব বেছে নেয়) */
     protected static function visibleTabs(): array
     {
-        return ['general', 'branding', 'theme'];
+        return ['general', 'branding', 'theme', 'product'];
     }
 
     public function form(Form $form): Form
@@ -528,7 +534,11 @@ class StoreSettings extends Page
                                         ->label('সেকশন হেডিং ফন্ট সাইজ (Flash Sale, All Products)')
                                         ->placeholder('1.5rem'),
                                 ])->columns(3),
+                        ]),
 
+                    'product' => Forms\Components\Tabs\Tab::make('প্রোডাক্ট')
+                        ->icon('heroicon-o-cube')
+                        ->schema([
                             Forms\Components\Section::make('গ্রিড লেআউট (কলাম ও রো)')
                                 ->description('ডেস্কটপে কয়টা কলাম দেখাবে সেটা এখান থেকে ঠিক করুন। মোবাইলে স্বয়ংক্রিয়ভাবে কম কলামে দেখাবে।')
                                 ->schema([
@@ -550,6 +560,24 @@ class StoreSettings extends Page
                                         ->numeric()->minValue(1)->maxValue(10)->default(3)
                                         ->helperText('কলাম × রো = প্রতি পেজে মোট কতগুলো প্রোডাক্ট দেখাবে (পেজিনেশন)'),
                                 ])->columns(3),
+
+                            Forms\Components\Section::make('বাটনের লেখা')
+                                ->description('প্রোডাক্ট কার্ড ও প্রোডাক্ট ডিটেইলস পেজের বাটনে যে লেখা দেখাবে। খালি রাখলে ডিফল্ট লেখা থাকবে।')
+                                ->schema([
+                                    Forms\Components\TextInput::make('btn_card_order')->label('প্রোডাক্ট কার্ডের বাটন')->placeholder('অর্ডার করুন'),
+                                    Forms\Components\TextInput::make('btn_add_cart')->label('ডিটেইলস — কার্টে যোগ বাটন')->placeholder('ADD TO CART'),
+                                    Forms\Components\TextInput::make('btn_buy_now')->label('ডিটেইলস — এখনই কিনুন বাটন')->placeholder('BUY NOW'),
+                                    Forms\Components\TextInput::make('btn_whatsapp')->label('ডিটেইলস — WhatsApp বাটন')->placeholder('Order On WhatsApp'),
+                                    Forms\Components\TextInput::make('btn_call')->label('ডিটেইলস — কল বাটন')->placeholder('Call For Order'),
+                                ])->columns(3),
+
+                            Forms\Components\Section::make('প্রোডাক্ট ডিটেইলস পেজ')
+                                ->schema([
+                                    Forms\Components\Toggle::make('ui_return_policy')
+                                        ->label('Return Policy ট্যাব দেখান')
+                                        ->helperText('বন্ধ করলে প্রোডাক্ট পেজে শুধু Description ট্যাব থাকবে।')
+                                        ->inline(false),
+                                ]),
                         ]),
                 ], array_flip(static::visibleTabs()))))
                 ->columnSpanFull(),
