@@ -56,6 +56,17 @@ class ExpenseResource extends Resource
             ->bulkActions([Tables\Actions\DeleteBulkAction::make()]);
     }
 
+    public static function getNavigationItems(): array
+    {
+        $items = parent::getNavigationItems();
+
+        if (static::class !== self::class) {
+            return $items;
+        }
+
+        return array_map(fn ($item) => $item->isActiveWhen(fn () => true), $items);
+    }
+
     public static function getPages(): array
     {
         return ['index' => Pages\ManageExpenses::route('/')];

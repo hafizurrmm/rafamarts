@@ -49,9 +49,9 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make('ই-কমার্স')->collapsible(false),
-                NavigationGroup::make('ওয়েবসাইট'),
-                NavigationGroup::make('সেটিংস'),
-                NavigationGroup::make('রিপোর্ট'),
+                NavigationGroup::make('ওয়েবসাইট')->collapsible(false),
+                NavigationGroup::make('সেটিংস')->collapsible(false),
+                NavigationGroup::make('রিপোর্ট')->collapsible(false),
             ])
             ->navigationItems([
                 // অর্ডারের সাব-মেনু (পেন্ডিং, ডেলিভারি, ইনকমপ্লিট আলাদা রিসোর্স থেকে আসে)
