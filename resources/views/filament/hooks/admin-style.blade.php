@@ -165,7 +165,7 @@
         .fi-ta-table:has(td.c-order), .fi-ta-table:has(td.c-order) tbody { display: block; width: 100%; }
         .fi-ta-table tbody tr:has(> td.c-order) {
             display: grid; position: relative; grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; row-gap: .3rem; align-items: start;
-            grid-template-areas: "order status" "cust total" "prod prod" "act act";
+            grid-template-areas: "order status" "cust total" "prod prod" "rate rate" "act act";
             margin: .6rem; padding: .85rem; border: 1px solid rgba(0,0,0,.1); border-radius: .9rem; background: #fff;
         }
         .dark .fi-ta-table tbody tr:has(> td.c-order) { background: #18181b; border-color: rgba(255,255,255,.12); }
@@ -178,8 +178,9 @@
         .fi-ta-table td.c-customer { grid-area: cust; }
         .fi-ta-table td.c-total { grid-area: total; text-align: right; }
         .fi-ta-table td.c-product { grid-area: prod; }
+        .fi-ta-table td.c-rate { grid-area: rate; }
         .fi-ta-table td.c-extra { display: none !important; }
-        .fi-ta-table tbody tr:has(> td.c-order) > td:last-child:not(.c-order):not(.c-total):not(.c-product):not(.c-customer):not(.c-status):not(:has(input[type="checkbox"])) { grid-area: act; margin-top: .35rem; }
+        .fi-ta-table tbody tr:has(> td.c-order) > td:last-child:not(.c-order):not(.c-total):not(.c-product):not(.c-customer):not(.c-status):not(.c-rate):not(:has(input[type="checkbox"])) { grid-area: act; margin-top: .35rem; }
         .fi-ta-table tbody tr:has(> td.c-order) .fi-ta-actions { display: flex; width: 100%; align-items: center; padding: 0 !important; }
         .fi-ta-table tbody tr:has(> td.c-order) .ord-btn { flex: 1; justify-content: center; padding: .65rem 0; }
         .fi-ta-table td.c-customer .ord-cell, .fi-ta-table td.c-order .ord-cell { padding: 0; }

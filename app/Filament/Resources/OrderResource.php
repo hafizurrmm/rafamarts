@@ -310,7 +310,7 @@ class OrderResource extends Resource
                 $badge('call_badge', 'কল স্ট্যাটাস',
                     fn (Order $o) => match ($o->call_status) { 'no_answer' => 'কল ধরেনি', 'callback' => 'পরে জানাবে', default => 'কল হয়নি' },
                     fn (Order $o) => match ($o->call_status) { 'no_answer' => 'danger', 'callback' => 'info', default => 'warning' }),
-                $text('history', 'কাস্টমার হিস্ট্রি', fn (Order $o) => ($o->prior_orders ?? 0) > 0 ? 'আগে ' . Bn::num($o->prior_orders) . 'টি অর্ডার' : 'নতুন কাস্টমার'),
+                Tables\Columns\ViewColumn::make('courier_rate')->label('কুরিয়ার রেট')->view('filament.tables.columns.courier-rate')->extraCellAttributes(['class' => 'c-rate']),
             ],
             'confirm' => [
                 $badge('pack_badge', 'প্যাকিং', fn (Order $o) => $o->packed_at ? 'প্যাক হয়েছে' : 'প্যাকিং বাকি', fn (Order $o) => $o->packed_at ? 'success' : 'warning'),
