@@ -540,18 +540,6 @@ class OrderResource extends Resource
                     })
                     ->deselectRecordsAfterCompletion(),
             ],
-            'booking' => [
-                Tables\Actions\BulkAction::make('bulk_book')->label('বুক করুন')->icon('heroicon-o-truck')->color('success')
-                    ->modalHeading('কোন কুরিয়ারে বুক করবেন?')
-                    ->modalSubmitActionLabel('বুক করুন')
-                    ->form([
-                        Forms\Components\Select::make('courier')->label('কুরিয়ার')->required()
-                            ->options(['steadfast' => 'Steadfast', 'pathao' => 'Pathao', 'redx' => 'RedX', 'bahok' => 'Bahok'])
-                            ->default(fn () => static::defaultCourier()),
-                    ])
-                    ->action(fn (\Illuminate\Support\Collection $records, array $data) => self::bulkSendToCourier($records, $data['courier']))
-                    ->deselectRecordsAfterCompletion(),
-            ],
             default => [],
         };
     }
@@ -591,22 +579,8 @@ class OrderResource extends Resource
                 ->options(['steadfast' => 'Steadfast', 'pathao' => 'Pathao', 'redx' => 'RedX', 'bahok' => 'Bahok']),
         ]), layout: \Filament\Tables\Enums\FiltersLayout::AboveContent)
         ->actions(static::pageActions($key))
-        ->bulkActions(array_merge(static::pageBulkActions($key), [
+        ->bulkActions(in_array($key, ['booking', 'pickup', 'transit', 'delivered', 'returned'], true) ? [] : array_merge(static::pageBulkActions($key), [
             // অর্ডার সিলেক্ট করলে উপরে এই অ্যাকশনগুলো আসে
-            Tables\Actions\BulkAction::make('bulk_invoice')
-                ->label('Invoice Print')
-                ->icon('heroicon-o-document-text')
-                ->color('gray')
-                ->action(fn (\Illuminate\Support\Collection $records) => redirect()->route('admin.orders.invoices', ['ids' => $records->pluck('id')->implode(',')]))
-                ->deselectRecordsAfterCompletion(),
-
-            Tables\Actions\BulkAction::make('bulk_pos_invoice')
-                ->label('POS Invoice Print')
-                ->icon('heroicon-o-printer')
-                ->color('gray')
-                ->action(fn (\Illuminate\Support\Collection $records) => redirect()->route('admin.orders.invoices.pos', ['ids' => $records->pluck('id')->implode(',')]))
-                ->deselectRecordsAfterCompletion(),
-
             Tables\Actions\BulkAction::make('bulk_export')
                 ->label('CSV')
                 ->icon('heroicon-o-arrow-down-tray')
