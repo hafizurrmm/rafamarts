@@ -135,6 +135,7 @@
     .fi-tabs-item { border-radius: 999px !important; border: 1px solid rgba(0,0,0,.12); padding: .45rem 1rem !important; white-space: nowrap; background: #fff; }
     .fi-tabs-item.fi-active { background: rgb(var(--primary-600)) !important; border-color: rgb(var(--primary-600)); }
     .fi-tabs-item.fi-active .fi-tabs-item-label, .fi-tabs-item.fi-active .fi-badge { color: #fff !important; }
+    .fi-tabs-item.fi-active svg, .fi-tabs-item.fi-active .fi-tabs-item-icon { color: #fff !important; }
     .fi-tabs-item.fi-active .fi-badge { background: rgba(255,255,255,.22) !important; }
     .dark .fi-tabs-item { background: #18181b; border-color: rgba(255,255,255,.12); }
 
