@@ -188,3 +188,28 @@
         .fi-header { flex-wrap: wrap; gap: .75rem; }
     }
 </style>
+
+{{-- কুরিয়ার হিসাব পেজ --}}
+<style>
+    .cr-bar { display: flex; justify-content: flex-end; }
+    .cr-sel { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; color: #6b7280; }
+    .cr-sel select { border: 1px solid rgba(0,0,0,.15); border-radius: .6rem; padding: .4rem 2rem .4rem .75rem; background-color: #fff; }
+    .cr-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+    .cr-red { color: #b91c1c !important; } .cr-blue { color: #0b63a8 !important; } .cr-green { color: #047857 !important; } .cr-amber { color: #b45309 !important; }
+    .cr-box { background: #fff; border: 1px solid rgba(0,0,0,.07); border-radius: .9rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); overflow: hidden; }
+    .cr-box h3 { margin: 0; padding: 1rem 1.25rem; font-size: 1.1rem; font-weight: 800; }
+    .cr-scroll { overflow-x: auto; }
+    .cr-table { width: 100%; border-collapse: collapse; font-size: .9rem; white-space: nowrap; }
+    .cr-table th { text-align: left; padding: .7rem 1.25rem; background: #f8fafc; color: #475569; font-weight: 600; border-top: 1px solid rgba(0,0,0,.07); border-bottom: 1px solid rgba(0,0,0,.07); }
+    .cr-table td { padding: .75rem 1.25rem; border-bottom: 1px solid rgba(0,0,0,.06); }
+    .cr-table tfoot td { background: #f1f5f9; font-weight: 800; border-bottom: 0; }
+    .cr-empty { text-align: center; color: #6b7280; padding: 1.5rem !important; }
+    .cr-pill { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+    .cr-pill-warning { background: #fef3c7; color: #92400e; } .cr-pill-danger { background: #fee2e2; color: #991b1b; }
+    .cr-pill-info { background: #e0f2fe; color: #075985; } .cr-pill-success { background: #d1fae5; color: #065f46; }
+    .cr-btn { display: inline-block; padding: .4rem .9rem; font-size: .85rem; cursor: pointer; border: 0; text-decoration: none; }
+    .dark .cr-box { background: #18181b; border-color: rgba(255,255,255,.1); }
+    .dark .cr-table th, .dark .cr-table tfoot td { background: rgba(255,255,255,.05); color: #e5e7eb; }
+    @media (max-width: 1100px) { .cr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .cr-table th, .cr-table td { padding: .6rem .8rem; } }
+</style>
