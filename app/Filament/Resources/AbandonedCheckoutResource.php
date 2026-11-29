@@ -27,7 +27,7 @@ class AbandonedCheckoutResource extends Resource
 
     protected static ?string $pluralModelLabel = 'অসম্পূর্ণ চেকআউট';
 
-    protected static ?string $navigationGroup = 'অর্ডার ও ডেলিভারি';
+    protected static ?string $navigationGroup = 'ই-কমার্স';
 
     protected static ?string $navigationParentItem = 'অর্ডার';
 

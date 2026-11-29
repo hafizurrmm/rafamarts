@@ -18,6 +18,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class OrderResource extends Resource
 {
@@ -27,9 +28,9 @@ class OrderResource extends Resource
 
     protected static ?string $navigationLabel = 'অর্ডার';
 
-    protected static ?string $navigationGroup = 'অর্ডার ও ডেলিভারি';
+    protected static ?string $navigationGroup = 'ই-কমার্স';
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     public const STATUS_OPTIONS = [
         'pending' => 'Pending',
@@ -317,6 +318,10 @@ class OrderResource extends Resource
                     'cancelled' => 'Cancelled',
                     'returned' => 'Returned',
                 ]),
+            Tables\Filters\SelectFilter::make('stage')
+                ->label('ডেলিভারি ধাপ')
+                ->options(Order::STAGES)
+                ->query(fn (Builder $query, array $data) => filled($data['value'] ?? null) ? $query->stage($data['value']) : $query),
             Tables\Filters\SelectFilter::make('courier_name')
                 ->label('Courier')
                 ->options([

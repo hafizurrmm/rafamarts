@@ -97,6 +97,28 @@ class Order extends Model
         'outside_dhaka' => 150,
     ];
 
+    public const STAGES = [
+        'booking_pending' => 'বুকিং বাকি',
+        'pickup_pending' => 'পিকআপ বাকি',
+        'in_transit' => 'পথে আছে',
+        'returning' => 'ফেরত আসছে',
+    ];
+
+    /** ডেলিভারির ধাপ অনুযায়ী অর্ডার (ড্যাশবোর্ডের "চলমান অর্ডার" এর একই হিসাব) */
+    public function scopeStage($query, string $stage)
+    {
+        $open = ['pending', 'processing', 'on_hold'];
+
+        return match ($stage) {
+            'booking_pending' => $query->whereIn('status', ['processing', 'on_hold'])->whereNull('courier_name'),
+            'pickup_pending' => $query->whereIn('status', $open)->whereNotNull('courier_name')
+                ->where(fn ($q) => $q->whereNull('courier_status')->orWhereIn('courier_status', ['sent', 'hold'])),
+            'in_transit' => $query->whereIn('status', $open)->whereNotNull('courier_name')->where('courier_status', 'in_transit'),
+            'returning' => $query->whereIn('status', $open)->whereNotNull('courier_name')->whereIn('courier_status', ['returned', 'partial_delivered', 'cancelled']),
+            default => $query,
+        };
+    }
+
     /** ডেলিভারি জোনের লেবেল */
     public const ZONE_LABELS = [
         'outside_dhaka' => 'ঢাকার বাহিরে',

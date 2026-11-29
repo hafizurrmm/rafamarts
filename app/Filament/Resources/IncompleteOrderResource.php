@@ -17,7 +17,7 @@ class IncompleteOrderResource extends OrderResource
 
     protected static ?string $navigationLabel = 'পেন্ডিং অর্ডার';
 
-    protected static ?string $navigationGroup = 'অর্ডার ও ডেলিভারি';
+    protected static ?string $navigationGroup = 'ই-কমার্স';
 
     protected static ?string $navigationParentItem = 'অর্ডার';
 
