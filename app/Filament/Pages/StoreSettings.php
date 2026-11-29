@@ -77,6 +77,10 @@ class StoreSettings extends Page
             'fb_access_token' => Setting::get('fb_access_token'),
             'fb_test_event_code' => Setting::get('fb_test_event_code'),
 
+            // Google Tag Manager
+            'gtm_enabled' => (bool) Setting::get('gtm_enabled', false),
+            'gtm_id' => Setting::get('gtm_id'),
+
             // Payment Gateway (COD only for now — placeholders for future SSLCommerz/Stripe)
             'cod_enabled' => (bool) Setting::get('cod_enabled', true),
             'sslcommerz_enabled' => (bool) Setting::get('sslcommerz_enabled', false),
@@ -396,6 +400,24 @@ class StoreSettings extends Page
                                         ->label('Test Event Code (ঐচ্ছিক)')
                                         ->helperText('Events Manager > Test Events ট্যাবে কোডটি পাবেন। লাইভে যাওয়ার আগে ইভেন্ট ঠিকমতো আসছে কিনা যাচাই করতে ব্যবহার করুন, তারপর খালি করে দিন।')
                                         ->visible(fn (callable $get) => $get('fb_enabled')),
+                                ])->columns(2),
+
+                            Forms\Components\Section::make('Google Tag Manager')
+                                ->description('GTM কন্টেইনার যোগ করলে Google Analytics, Google Ads, TikTok Pixel ইত্যাদি ট্যাগ কোড না ছুঁয়ে GTM ড্যাশবোর্ড থেকেই চালানো যায়। সব পেজে (ল্যান্ডিং পেজসহ) বসবে।')
+                                ->schema([
+                                    Forms\Components\Toggle::make('gtm_enabled')
+                                        ->label('Google Tag Manager চালু করুন')
+                                        ->live()
+                                        ->columnSpanFull(),
+
+                                    Forms\Components\TextInput::make('gtm_id')
+                                        ->label('GTM Container ID')
+                                        ->placeholder('GTM-XXXXXXX')
+                                        ->regex('/^GTM-[A-Z0-9]{4,10}$/')
+                                        ->validationMessages(['regex' => 'ফরম্যাট হবে GTM-XXXXXXX (বড় হাতের অক্ষর ও সংখ্যা)।'])
+                                        ->helperText('tagmanager.google.com এ আপনার কন্টেইনারের ID (GTM- দিয়ে শুরু) কপি করুন।')
+                                        ->required(fn (callable $get) => (bool) $get('gtm_enabled'))
+                                        ->visible(fn (callable $get) => $get('gtm_enabled')),
                                 ])->columns(2),
                         ]),
 

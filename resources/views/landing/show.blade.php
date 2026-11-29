@@ -43,8 +43,10 @@
         .prose-lp a { color: var(--brand); text-decoration: underline; }
     </style>
     @include('partials.facebook-pixel')
+    @include('partials.gtm-head')
 </head>
 <body class="pb-20 md:pb-0">
+    @include('partials.gtm-body')
 
     {{-- হেডার: শুধু ব্র্যান্ড (ল্যান্ডিং পেজে মেনু থাকে না, যাতে কাস্টমার মনোযোগ না হারায়) --}}
     <header class="bg-white border-b">

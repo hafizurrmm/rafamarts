@@ -97,8 +97,10 @@
         <link rel="preconnect" href="https://connect.facebook.net">
     @endif
     @include('partials.facebook-pixel')
+    @include('partials.gtm-head')
 </head>
 <body class="site-body text-gray-800">
+    @include('partials.gtm-body')
 
     @php
         $siteName = \App\Models\Setting::get('site_name', config('shop.name'));
