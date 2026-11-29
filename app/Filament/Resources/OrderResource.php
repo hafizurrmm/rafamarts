@@ -27,9 +27,9 @@ class OrderResource extends Resource
 
     protected static ?string $navigationLabel = 'অর্ডার';
 
-    protected static ?string $navigationGroup = 'ই-কমার্স';
+    protected static ?string $navigationGroup = 'অর্ডার ও ডেলিভারি';
 
-    protected static ?int $navigationSort = 2;
+    protected static ?int $navigationSort = 1;
 
     public const STATUS_OPTIONS = [
         'pending' => 'Pending',

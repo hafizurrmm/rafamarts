@@ -48,12 +48,38 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => \App\Support\Ui::adminTheme() === 'emerald' ? Color::Emerald : Color::Sky,
             ])
             ->navigationGroups([
+                NavigationGroup::make('অর্ডার ও ডেলিভারি'),
                 NavigationGroup::make('ই-কমার্স'),
                 NavigationGroup::make('ওয়েবসাইট'),
                 NavigationGroup::make('সেটিংস'),
                 NavigationGroup::make('রিপোর্ট'),
             ])
             ->navigationItems([
+                // অর্ডারের সাব-মেনু (পেন্ডিং, ডেলিভারি, ইনকমপ্লিট আলাদা রিসোর্স থেকে আসে)
+                NavigationItem::make('সব অর্ডার')
+                    ->group('অর্ডার ও ডেলিভারি')->parentItem('অর্ডার')->sort(1)
+                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index'))
+                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.orders.*') && ! request()->has('tableFilters')),
+                NavigationItem::make('কনফার্ম অর্ডার')
+                    ->group('অর্ডার ও ডেলিভারি')->parentItem('অর্ডার')->sort(3)
+                    ->badge(fn () => (string) \App\Models\Order::where('status', 'processing')->count() ?: null)
+                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[status][value]=processing')
+                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.orders.*') && request('tableFilters.status.value') === 'processing'),
+                NavigationItem::make('বাতিল অর্ডার')
+                    ->group('অর্ডার ও ডেলিভারি')->parentItem('অর্ডার')->sort(6)
+                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[status][value]=cancelled')
+                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.orders.*') && request('tableFilters.status.value') === 'cancelled'),
+
+                // প্রোডাক্টের সাব-মেনু
+                NavigationItem::make('সব প্রোডাক্ট')
+                    ->group('ই-কমার্স')->parentItem('প্রোডাক্ট')->sort(1)
+                    ->url(fn () => \App\Filament\Resources\ProductResource::getUrl('index'))
+                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.products.index', 'filament.admin.resources.products.edit')),
+                NavigationItem::make('নতুন প্রোডাক্ট যোগ')
+                    ->group('ই-কমার্স')->parentItem('প্রোডাক্ট')->sort(2)
+                    ->url(fn () => \App\Filament\Resources\ProductResource::getUrl('create'))
+                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.products.create')),
+
                 NavigationItem::make('স্টোরফ্রন্ট')
                     ->icon('heroicon-o-building-storefront')
                     ->group('ই-কমার্স')

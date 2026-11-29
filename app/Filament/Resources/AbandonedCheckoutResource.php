@@ -21,13 +21,15 @@ class AbandonedCheckoutResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
 
-    protected static ?string $navigationLabel = 'অসম্পূর্ণ কার্ট';
+    protected static ?string $navigationLabel = 'ইনকমপ্লিট অর্ডার';
 
     protected static ?string $modelLabel = 'অসম্পূর্ণ চেকআউট';
 
     protected static ?string $pluralModelLabel = 'অসম্পূর্ণ চেকআউট';
 
-    protected static ?string $navigationGroup = 'ই-কমার্স';
+    protected static ?string $navigationGroup = 'অর্ডার ও ডেলিভারি';
+
+    protected static ?string $navigationParentItem = 'অর্ডার';
 
     protected static ?int $navigationSort = 7;
 

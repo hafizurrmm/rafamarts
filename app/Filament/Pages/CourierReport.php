@@ -9,11 +9,13 @@ class CourierReport extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-truck';
 
-    protected static ?string $navigationLabel = 'কুরিয়ার রিপোর্ট';
+    protected static ?string $navigationLabel = 'কুরিয়ার হিসাব';
 
-    protected static ?string $navigationGroup = 'রিপোর্ট';
+    protected static ?string $navigationGroup = 'ই-কমার্স';
 
-    protected static ?int $navigationSort = 10;
+    protected static ?string $navigationParentItem = 'খরচ';
+
+    protected static ?int $navigationSort = 8;
 
     protected static string $view = 'filament.pages.courier-report';
 

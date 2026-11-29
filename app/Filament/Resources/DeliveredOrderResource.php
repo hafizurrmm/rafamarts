@@ -12,11 +12,13 @@ class DeliveredOrderResource extends OrderResource
 {
     protected static ?string $navigationIcon = 'heroicon-o-truck';
 
-    protected static ?string $navigationLabel = 'ডেলিভারি সম্পন্ন';
+    protected static ?string $navigationLabel = 'ডেলিভারি অর্ডার';
 
-    protected static ?string $navigationGroup = 'ই-কমার্স';
+    protected static ?string $navigationGroup = 'অর্ডার ও ডেলিভারি';
 
-    protected static ?int $navigationSort = 8;
+    protected static ?string $navigationParentItem = 'অর্ডার';
+
+    protected static ?int $navigationSort = 5;
 
     protected static ?string $slug = 'delivered-orders';
 
