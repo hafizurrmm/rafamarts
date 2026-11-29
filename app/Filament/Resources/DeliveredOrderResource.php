@@ -3,11 +3,8 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\DeliveredOrderResource\Pages;
-use Illuminate\Database\Eloquent\Builder;
 
-/**
- * Shows orders that are completed OR whose courier_status indicates delivery.
- */
+/** "ডেলিভারি হয়েছে" — completed বা কুরিয়ার স্ট্যাটাসে ডেলিভার্ড। */
 class DeliveredOrderResource extends OrderResource
 {
     protected static ?string $navigationIcon = 'heroicon-o-truck';
@@ -22,13 +19,9 @@ class DeliveredOrderResource extends OrderResource
 
     protected static ?string $slug = 'delivered-orders';
 
-    public static function getEloquentQuery(): Builder
+    public static function pageKey(): string
     {
-        return parent::getEloquentQuery()
-            ->where(function (Builder $query) {
-                $query->where('status', 'completed')
-                    ->orWhere('courier_status', 'like', '%deliver%');
-            });
+        return 'delivered';
     }
 
     public static function getNavigationBadge(): ?string

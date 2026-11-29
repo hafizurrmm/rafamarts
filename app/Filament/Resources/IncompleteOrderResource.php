@@ -3,14 +3,8 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\IncompleteOrderResource\Pages;
-use Illuminate\Database\Eloquent\Builder;
 
-/**
- * Shows only "pending" orders — customers who placed an order
- * but it hasn't been confirmed/processed yet.
- * Reuses OrderResource's form/table definitions, just scopes the query
- * and gives it its own top-level menu entry (as in the reference screenshot).
- */
+/** "পেন্ডিং অর্ডার" — কনফার্ম হয়নি এমন অর্ডার। টেবিল OrderResource থেকে আসে। */
 class IncompleteOrderResource extends OrderResource
 {
     protected static ?string $navigationIcon = 'heroicon-o-inbox-stack';
@@ -25,9 +19,9 @@ class IncompleteOrderResource extends OrderResource
 
     protected static ?string $slug = 'incomplete-orders';
 
-    public static function getEloquentQuery(): Builder
+    public static function pageKey(): string
     {
-        return parent::getEloquentQuery()->where('status', 'pending');
+        return 'pending';
     }
 
     public static function getNavigationBadge(): ?string

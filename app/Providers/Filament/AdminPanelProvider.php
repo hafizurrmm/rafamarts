@@ -59,39 +59,12 @@ class AdminPanelProvider extends PanelProvider
                     ->group('ই-কমার্স')->parentItem('অর্ডার')->sort(1)
                     ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index'))
                     ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.orders.*') && ! request()->has('tableFilters')),
-                NavigationItem::make('কনফার্ম অর্ডার')
-                    ->group('ই-কমার্স')->parentItem('অর্ডার')->sort(3)
-                    ->badge(fn () => (string) \App\Models\Order::where('status', 'processing')->count() ?: null)
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[status][value]=processing')
-                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.orders.*') && request('tableFilters.status.value') === 'processing'),
-                NavigationItem::make('বাতিল অর্ডার')
-                    ->group('ই-কমার্স')->parentItem('অর্ডার')->sort(6)
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[status][value]=cancelled')
-                    ->isActiveWhen(fn () => request()->routeIs('filament.admin.resources.orders.*') && request('tableFilters.status.value') === 'cancelled'),
 
                 // ডেলিভারি (প্যারেন্ট) ও তার সাব-মেনু
                 NavigationItem::make('ডেলিভারি')
                     ->icon('heroicon-o-truck')->group('ই-কমার্স')->sort(3)
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[stage][value]=booking_pending')
+                    ->url(fn () => \App\Filament\Resources\BookingPendingResource::getUrl('index'))
                     ->isActiveWhen(fn () => true), // সাব-মেনু সবসময় রেন্ডার হয়; খোলা/বন্ধ জাভাস্ক্রিপ্টে
-                NavigationItem::make('বুকিং বাকি')
-                    ->group('ই-কমার্স')->parentItem('ডেলিভারি')->sort(1)
-                    ->badge(fn () => ($c = \App\Models\Order::stage('booking_pending')->count()) ? (string) $c : null, 'warning')
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[stage][value]=booking_pending')
-                    ->isActiveWhen(fn () => request('tableFilters.stage.value') === 'booking_pending'),
-                NavigationItem::make('পিকআপ বাকি')
-                    ->group('ই-কমার্স')->parentItem('ডেলিভারি')->sort(2)
-                    ->badge(fn () => ($c = \App\Models\Order::stage('pickup_pending')->count()) ? (string) $c : null, 'warning')
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[stage][value]=pickup_pending')
-                    ->isActiveWhen(fn () => request('tableFilters.stage.value') === 'pickup_pending'),
-                NavigationItem::make('পথে আছে')
-                    ->group('ই-কমার্স')->parentItem('ডেলিভারি')->sort(3)
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[stage][value]=in_transit')
-                    ->isActiveWhen(fn () => request('tableFilters.stage.value') === 'in_transit'),
-                NavigationItem::make('ফেরত')
-                    ->group('ই-কমার্স')->parentItem('ডেলিভারি')->sort(5)
-                    ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[status][value]=returned')
-                    ->isActiveWhen(fn () => request('tableFilters.status.value') === 'returned'),
 
                 // প্রোডাক্টের সাব-মেনু
                 NavigationItem::make('সব প্রোডাক্ট')

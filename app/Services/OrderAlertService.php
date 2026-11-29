@@ -41,7 +41,22 @@ class OrderAlertService
         return '880' . $d;
     }
 
-    private static function send(string $kind, Order $order): void
+    /** অসম্পূর্ণ চেকআউটের কাস্টমারকে রিমাইন্ডার SMS; পাঠানো হলে true */
+    public static function reminder(\App\Models\AbandonedCheckout $c): bool
+    {
+        if (! self::ready('sms')) {
+            return false;
+        }
+
+        $order = new Order(['customer_phone' => $c->customer_phone, 'customer_name' => $c->customer_name, 'total_amount' => $c->total_amount]);
+        $tpl = trim((string) Setting::get('sms_reminder_message', 'প্রিয় {name}, আপনার কার্টে ৳{total} এর পণ্য রয়ে গেছে। অর্ডারটি সম্পন্ন করুন, ধন্যবাদ।'));
+
+        self::send('sms', $order, $tpl);
+
+        return true;
+    }
+
+    private static function send(string $kind, Order $order, ?string $template = null): void
     {
         try {
             if (! self::ready($kind)) {
@@ -49,7 +64,7 @@ class OrderAlertService
             }
 
             $get = fn ($k, $d = '') => trim((string) Setting::get($k, $d));
-            $message = strtr($get('sms_message', 'আপনার অর্ডার {order_number} গ্রহণ করা হয়েছে। মোট ৳{total}। ধন্যবাদ।'), self::vars($kind, $order, ''));
+            $message = strtr($template ?? $get('sms_message', 'আপনার অর্ডার {order_number} গ্রহণ করা হয়েছে। মোট ৳{total}। ধন্যবাদ।'), self::vars($kind, $order, ''));
             $vars = self::vars($kind, $order, $message);
 
             $url = $get("{$kind}_api_url");

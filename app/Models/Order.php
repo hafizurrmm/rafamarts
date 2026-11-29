@@ -20,6 +20,7 @@ class Order extends Model
         'payment_trx_id', 'payment_sender_number', 'payment_verified',
         'courier_name', 'consignment_id', 'tracking_code',
         'courier_order_id', 'courier_status', 'courier_response', 'courier_synced_at',
+        'call_status', 'source', 'cancel_reason', 'packed_at', 'label_printed_at', 'return_received_at', 'payment_settled_at',
     ];
 
     protected $casts = [
@@ -29,7 +30,15 @@ class Order extends Model
         'total_amount' => 'decimal:2',
         'payment_verified' => 'boolean',
         'courier_synced_at' => 'datetime',
+        'packed_at' => 'datetime',
+        'label_printed_at' => 'datetime',
+        'return_received_at' => 'datetime',
+        'payment_settled_at' => 'datetime',
     ];
+
+    public const SOURCES = ['website' => 'ওয়েবসাইট', 'facebook' => 'ফেসবুক', 'whatsapp' => 'হোয়াটসঅ্যাপ', 'phone' => 'ফোন'];
+
+    public const CANCEL_REASONS = ['price' => 'দাম বেশি', 'duplicate' => 'ডুপ্লিকেট', 'no_answer' => 'ফোন ধরেনি', 'wrong_address' => 'ভুল ঠিকানা', 'other' => 'অন্যান্য'];
 
     public const PAYMENT_LABELS = [
         'cod' => 'Cash on Delivery',

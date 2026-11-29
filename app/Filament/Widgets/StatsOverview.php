@@ -61,7 +61,7 @@ class StatsOverview extends BaseWidget
             Stat::make('বাতিল অর্ডার', $cancelled)
                 ->description('এই মাসে')
                 ->descriptionIcon('heroicon-m-x-circle')
-                ->url(\App\Filament\Resources\OrderResource::getUrl() . '?tableFilters[status][value]=cancelled')
+                ->url(\App\Filament\Resources\CancelledOrderResource::getUrl())
                 ->color('danger'),
 
             Stat::make('ডেলিভারি হয়েছে', $delivered)
