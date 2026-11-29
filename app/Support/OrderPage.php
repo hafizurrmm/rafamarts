@@ -74,25 +74,25 @@ class OrderPage
     /** [ট্যাব কী => [লেবেল, কুয়েরি-ক্লোজার]] — প্রথমটি সবসময় "সব" */
     public static function tabs(string $key): array
     {
-        $all = ['all' => ['সব', fn (Builder $q) => $q]];
+        $all = ['all' => ['সব', fn (Builder $query) => $query]];
 
         return $all + match ($key) {
-            'all' => collect(Order::SOURCES)->mapWithKeys(fn ($label, $k) => [$k => [$label, fn (Builder $q) => $q->where('source', $k)]])->all(),
+            'all' => collect(Order::SOURCES)->mapWithKeys(fn ($label, $k) => [$k => [$label, fn (Builder $query) => $query->where('source', $k)]])->all(),
             'pending' => [
-                'no_call' => ['কল হয়নি', fn (Builder $q) => $q->whereNull('call_status')],
-                'no_answer' => ['কল ধরেনি', fn (Builder $q) => $q->where('call_status', 'no_answer')],
-                'callback' => ['পরে জানাবে', fn (Builder $q) => $q->where('call_status', 'callback')],
+                'no_call' => ['কল হয়নি', fn (Builder $query) => $query->whereNull('call_status')],
+                'no_answer' => ['কল ধরেনি', fn (Builder $query) => $query->where('call_status', 'no_answer')],
+                'callback' => ['পরে জানাবে', fn (Builder $query) => $query->where('call_status', 'callback')],
             ],
-            'confirm' => ['unpacked' => ['প্যাকিং বাকি', fn (Builder $q) => $q->whereNull('packed_at')]],
-            'cancelled' => collect(Order::CANCEL_REASONS)->mapWithKeys(fn ($label, $k) => [$k => [$label, fn (Builder $q) => $q->where('cancel_reason', $k)]])->all(),
-            'booking' => ['dhaka' => ['ঢাকার ভেতরে', fn (Builder $q) => $q->where('delivery_zone', 'inside_dhaka')]],
-            'pickup' => ['nolabel' => ['লেবেল বাকি', fn (Builder $q) => $q->whereNull('label_printed_at')]],
+            'confirm' => ['unpacked' => ['প্যাকিং বাকি', fn (Builder $query) => $query->whereNull('packed_at')]],
+            'cancelled' => collect(Order::CANCEL_REASONS)->mapWithKeys(fn ($label, $k) => [$k => [$label, fn (Builder $query) => $query->where('cancel_reason', $k)]])->all(),
+            'booking' => ['dhaka' => ['ঢাকার ভেতরে', fn (Builder $query) => $query->where('delivery_zone', 'inside_dhaka')]],
+            'pickup' => ['nolabel' => ['লেবেল বাকি', fn (Builder $query) => $query->whereNull('label_printed_at')]],
             'transit' => [
-                'ontime' => ['ডেলিভারিতে বের হয়েছে', fn (Builder $q) => $q->where('created_at', '>=', now()->subDays(3))],
-                'late' => ['দেরি হচ্ছে', fn (Builder $q) => $q->where('created_at', '<', now()->subDays(3))],
+                'ontime' => ['ডেলিভারিতে বের হয়েছে', fn (Builder $query) => $query->where('created_at', '>=', now()->subDays(3))],
+                'late' => ['দেরি হচ্ছে', fn (Builder $query) => $query->where('created_at', '<', now()->subDays(3))],
             ],
-            'delivered' => ['unsettled' => ['পেমেন্ট বাকি', fn (Builder $q) => $q->whereNull('payment_settled_at')->where(fn ($w) => $w->whereNull('payment_method')->orWhere('payment_method', 'cod'))]],
-            'returned' => ['unreceived' => ['রিসিভ বাকি', fn (Builder $q) => $q->whereNull('return_received_at')]],
+            'delivered' => ['unsettled' => ['পেমেন্ট বাকি', fn (Builder $query) => $query->whereNull('payment_settled_at')->where(fn ($w) => $w->whereNull('payment_method')->orWhere('payment_method', 'cod'))]],
+            'returned' => ['unreceived' => ['রিসিভ বাকি', fn (Builder $query) => $query->whereNull('return_received_at')]],
             default => [],
         };
     }

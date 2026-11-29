@@ -41,11 +41,11 @@ class ListAbandonedCheckouts extends ListRecords
         $open = fn () => AbandonedCheckout::whereNull('recovered_at');
 
         return [
-            'all' => Tab::make('সব')->badge($open()->count())->modifyQueryUsing(fn (Builder $q) => $q->whereNull('recovered_at')),
+            'all' => Tab::make('সব')->badge($open()->count())->modifyQueryUsing(fn (Builder $query) => $query->whereNull('recovered_at')),
             'new' => Tab::make('যোগাযোগ বাকি')->badge($open()->whereNull('contacted_at')->count())
-                ->modifyQueryUsing(fn (Builder $q) => $q->whereNull('recovered_at')->whereNull('contacted_at')),
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereNull('recovered_at')->whereNull('contacted_at')),
             'contacted' => Tab::make('যোগাযোগ হয়েছে')->badge($open()->whereNotNull('contacted_at')->count())
-                ->modifyQueryUsing(fn (Builder $q) => $q->whereNull('recovered_at')->whereNotNull('contacted_at')),
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereNull('recovered_at')->whereNotNull('contacted_at')),
         ];
     }
 
