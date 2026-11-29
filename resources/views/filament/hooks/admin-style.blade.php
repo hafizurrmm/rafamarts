@@ -172,7 +172,7 @@
         .fi-ta-table tbody tr:has(> td.c-order) > td { display: block; padding: 0 !important; border: 0 !important; min-width: 0; white-space: normal !important; overflow-wrap: anywhere; }
         .fi-ta-table tbody tr:has(> td.c-order) > td:has(input[type="checkbox"]) { position: absolute; top: .85rem; left: .85rem; width: auto; z-index: 1; }
         .fi-ta-table tbody tr:has(> td.c-order) > td:has(input[type="checkbox"]) > * { padding: 0 !important; }
-        .fi-ta-table td.c-order { padding-left: 2rem !important; }
+        .fi-ta-table td.c-order .ord-cell { padding-left: 2rem !important; }
         .fi-ta-table td.c-order { grid-area: order; }
         .fi-ta-table td.c-status { grid-area: status; justify-self: end; }
         .fi-ta-table td.c-customer { grid-area: cust; }
