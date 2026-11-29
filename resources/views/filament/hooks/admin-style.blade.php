@@ -157,29 +157,31 @@
 
     @media (max-width: 900px) { .ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    /* মোবাইল: প্রতিটি অর্ডার একটি কার্ড */
+    /* মোবাইল: প্রতিটি অর্ডার একটি কার্ড — শুধু অর্ডার তালিকার টেবিলে (c-order কলাম আছে এমন), রিলেশন টেবিলে নয় */
     @media (max-width: 767px) {
         .ops-card { padding: .8rem .9rem; }
         .ops-num { font-size: 1.4rem; }
-        .fi-ta-table thead { display: none; }
-        .fi-ta-table, .fi-ta-table tbody { display: block; width: 100%; }
-        .fi-ta-table tbody tr {
-            display: grid; grid-template-columns: auto 1fr auto; column-gap: .6rem; row-gap: .2rem; align-items: center;
+        .fi-ta-table:has(td.c-order) thead { display: none; }
+        .fi-ta-table:has(td.c-order), .fi-ta-table:has(td.c-order) tbody { display: block; width: 100%; }
+        .fi-ta-table tbody tr:has(> td.c-order) {
+            display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .6rem; row-gap: .3rem; align-items: start;
             grid-template-areas: "sel order status" "cust cust total" "prod prod prod" "act act act";
             margin: .6rem; padding: .85rem; border: 1px solid rgba(0,0,0,.1); border-radius: .9rem; background: #fff;
         }
-        .dark .fi-ta-table tbody tr { background: #18181b; border-color: rgba(255,255,255,.12); }
-        .fi-ta-table tbody td { display: block; padding: 0 !important; border: 0 !important; min-width: 0; }
-        .fi-ta-table td.fi-ta-selection-cell { grid-area: sel; }
+        .dark .fi-ta-table tbody tr:has(> td.c-order) { background: #18181b; border-color: rgba(255,255,255,.12); }
+        .fi-ta-table tbody tr:has(> td.c-order) > td { display: block; padding: 0 !important; border: 0 !important; min-width: 0; white-space: normal !important; overflow-wrap: anywhere; }
+        .fi-ta-table tbody tr:has(> td.c-order) > td:first-child:not(.c-order) { grid-area: sel; padding-top: .15rem !important; }
         .fi-ta-table td.c-order { grid-area: order; }
         .fi-ta-table td.c-status { grid-area: status; justify-self: end; }
         .fi-ta-table td.c-customer { grid-area: cust; }
         .fi-ta-table td.c-total { grid-area: total; text-align: right; }
         .fi-ta-table td.c-product { grid-area: prod; }
-        .fi-ta-table td.c-extra { display: none; }
-        .fi-ta-table td.fi-ta-actions-cell { grid-area: act; margin-top: .4rem; }
-        .fi-ta-table td.fi-ta-actions-cell .fi-ta-actions { display: flex; width: 100%; }
-        .fi-ta-table td.fi-ta-actions-cell .ord-btn { flex: 1; justify-content: center; padding: .65rem 0; }
+        .fi-ta-table td.c-extra { display: none !important; }
+        .fi-ta-table tbody tr:has(> td.c-order) > td:last-child:not(.c-order):not(.c-total):not(.c-product):not(.c-customer):not(.c-status) { grid-area: act; margin-top: .35rem; }
+        .fi-ta-table tbody tr:has(> td.c-order) .fi-ta-actions { display: flex; width: 100%; align-items: center; padding: 0 !important; }
+        .fi-ta-table tbody tr:has(> td.c-order) .ord-btn { flex: 1; justify-content: center; padding: .65rem 0; }
+        .fi-ta-table td.c-customer .ord-cell, .fi-ta-table td.c-order .ord-cell { padding: 0; }
+        .fi-ta-table td.c-customer .ord-sub { word-break: break-word; }
         .ord-cell { padding: 0; }
         .fi-header { flex-wrap: wrap; gap: .75rem; }
     }
