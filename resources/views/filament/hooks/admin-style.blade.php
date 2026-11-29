@@ -61,4 +61,57 @@
     @media (max-width: 1280px) { .fi-wi-stats-overview-stats-ctn { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
     @media (max-width: 760px) { .fi-wi-stats-overview-stats-ctn { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
     @media (max-width: 520px) { .fi-wi-stats-overview-stats-ctn { grid-template-columns: 1fr !important; } }
+    /* সাইডবার: অর্ডার/ডেলিভারি অভিভাবক আইটেম শুধু খোলা-বন্ধ করে (হাইলাইট নয়); সাব-মেনুর ডট ও বর্ডার সরানো, হালকা ব্যাকগ্রাউন্ড */
+    .fi-sidebar-item:has(> .fi-sidebar-sub-group-items) > .fi-sidebar-item-button { background: transparent !important; box-shadow: none !important; cursor: pointer; }
+    .fi-sidebar-item:has(> .fi-sidebar-sub-group-items) > .fi-sidebar-item-button:hover { background: rgba(255,255,255,.14) !important; }
+    .fi-sidebar-item-grouped-border { display: none !important; }
+    .fi-sidebar-sub-group-items { padding-inline-start: .5rem; gap: .25rem !important; margin-top: .25rem; margin-bottom: .5rem; }
+    .fi-sidebar-sub-group-items.sb-collapsed { display: none !important; }
+    .fi-sidebar-sub-group-items .fi-sidebar-item-button { background: rgba(255,255,255,.09); border-radius: .5rem; padding-inline-start: .75rem; }
+    .fi-sidebar-sub-group-items .fi-sidebar-item-button:hover { background: rgba(255,255,255,.17); }
+    .fi-sidebar-sub-group-items .fi-sidebar-item.fi-active > .fi-sidebar-item-button { background: rgba(255,255,255,.27) !important; box-shadow: inset 3px 0 0 #ff9f1c !important; }
+    .sb-chevron { margin-inline-start: auto; display: inline-flex; align-items: center; color: #fff; opacity: .85; transition: transform .2s; }
+    .sb-chevron.sb-open { transform: rotate(180deg); }
 </style>
+<script>
+(function () {
+    var KEY = 'nx-sb-open';
+    function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+    function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+    function setup() {
+        document.querySelectorAll('.fi-sidebar-item').forEach(function (li) {
+            var ul = li.querySelector(':scope > .fi-sidebar-sub-group-items');
+            var btn = li.querySelector(':scope > .fi-sidebar-item-button');
+            if (!ul || !btn || btn.getAttribute('data-sb-ready')) return;
+            btn.setAttribute('data-sb-ready', '1');
+
+            var labelEl = btn.querySelector('.fi-sidebar-item-label');
+            var label = (labelEl || btn).textContent.trim();
+            var state = load();
+            var open = ul.querySelector('.fi-active') ? true : (label in state ? !!state[label] : false);
+
+            var chev = document.createElement('span');
+            chev.className = 'sb-chevron';
+            chev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+            btn.appendChild(chev);
+
+            function apply() { ul.classList.toggle('sb-collapsed', !open); chev.classList.toggle('sb-open', open); }
+            apply();
+
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                open = !open;
+                var s = load(); s[label] = open; save(s);
+                apply();
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', setup);
+    document.addEventListener('livewire:navigated', setup);
+    var t;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(setup, 50); })
+        .observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>

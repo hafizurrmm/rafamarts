@@ -48,7 +48,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => \App\Support\Ui::adminTheme() === 'emerald' ? Color::Emerald : Color::Sky,
             ])
             ->navigationGroups([
-                NavigationGroup::make('ই-কমার্স'),
+                NavigationGroup::make('ই-কমার্স')->collapsible(false),
                 NavigationGroup::make('ওয়েবসাইট'),
                 NavigationGroup::make('সেটিংস'),
                 NavigationGroup::make('রিপোর্ট'),
@@ -73,7 +73,7 @@ class AdminPanelProvider extends PanelProvider
                 NavigationItem::make('ডেলিভারি')
                     ->icon('heroicon-o-truck')->group('ই-কমার্স')->sort(3)
                     ->url(fn () => \App\Filament\Resources\OrderResource::getUrl('index') . '?tableFilters[stage][value]=booking_pending')
-                    ->isActiveWhen(fn () => request()->has('tableFilters.stage') || request()->routeIs('filament.admin.resources.delivered-orders.*')),
+                    ->isActiveWhen(fn () => true), // সাব-মেনু সবসময় রেন্ডার হয়; খোলা/বন্ধ জাভাস্ক্রিপ্টে
                 NavigationItem::make('বুকিং বাকি')
                     ->group('ই-কমার্স')->parentItem('ডেলিভারি')->sort(1)
                     ->badge(fn () => ($c = \App\Models\Order::stage('booking_pending')->count()) ? (string) $c : null, 'warning')

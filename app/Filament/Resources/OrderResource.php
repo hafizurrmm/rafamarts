@@ -539,6 +539,21 @@ class OrderResource extends Resource
         ];
     }
 
+    /**
+     * "অর্ডার" অভিভাবক আইটেম সবসময় active ধরা হয়, যাতে Filament সাব-মেনুগুলো সবসময় রেন্ডার করে
+     * (খোলা/বন্ধ করে সাইডবারের জাভাস্ক্রিপ্ট)। সাব-ক্লাস (যেমন ডেলিভারি হয়েছে) নিজের স্বাভাবিক নিয়মে চলে।
+     */
+    public static function getNavigationItems(): array
+    {
+        $items = parent::getNavigationItems();
+
+        if (static::class !== self::class) {
+            return $items;
+        }
+
+        return array_map(fn ($item) => $item->isActiveWhen(fn () => true), $items);
+    }
+
     public static function getPages(): array
     {
         return [
