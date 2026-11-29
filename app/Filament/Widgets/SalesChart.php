@@ -11,7 +11,7 @@ class SalesChart extends ChartWidget
 
     protected static ?string $description = 'বার = বিক্রি (৳), লাইন = অর্ডার সংখ্যা (বাতিল ও রিটার্ন বাদে)';
 
-    protected static ?int $sort = -8;
+    protected static ?int $sort = -7;
 
     protected int | string | array $columnSpan = 'full';
 
