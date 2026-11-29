@@ -431,7 +431,7 @@ class OrderResource extends Resource
 
         $primary = match ($key) {
             'pending' => [$call, $verify],
-            'confirm' => [$pack, $book],
+            'confirm' => [$pack],
             'cancelled' => [$reopen],
             'booking' => [$book],
             'pickup' => [$handover],
@@ -508,6 +508,54 @@ class OrderResource extends Resource
         return [...$primary, $menu];
     }
 
+    /** পেজ অনুযায়ী বাল্ক অ্যাকশন: পেন্ডিংয়ে যাচাই, কনফার্মে প্যাক, বুকিং-বাকিতে বুক */
+    protected static function pageBulkActions(string $key): array
+    {
+        return match ($key) {
+            'pending' => [
+                Tables\Actions\BulkAction::make('bulk_verify')->label('যাচাই করুন')->icon('heroicon-o-phone')->color('success')
+                    ->form([
+                        Forms\Components\Select::make('result')->label('কলের ফলাফল')->required()->live()->options([
+                            'confirm' => 'কনফার্ম করুন', 'no_answer' => 'কল ধরেনি', 'callback' => 'পরে জানাবে', 'cancel' => 'বাতিল করুন',
+                        ]),
+                        Forms\Components\Select::make('reason')->label('বাতিলের কারণ')->options(Order::CANCEL_REASONS)
+                            ->visible(fn (\Filament\Forms\Get $get) => $get('result') === 'cancel')
+                            ->required(fn (\Filament\Forms\Get $get) => $get('result') === 'cancel'),
+                    ])
+                    ->action(function (\Illuminate\Support\Collection $records, array $data) {
+                        $records->each(fn (Order $o) => match ($data['result']) {
+                            'confirm' => $o->update(['status' => 'processing', 'call_status' => null]),
+                            'cancel' => $o->update(['status' => 'cancelled', 'cancel_reason' => $data['reason']]),
+                            default => $o->update(['call_status' => $data['result']]),
+                        });
+                        Notification::make()->title($records->count() . 'টি অর্ডার আপডেট হয়েছে')->success()->send();
+                    })
+                    ->deselectRecordsAfterCompletion(),
+            ],
+            'confirm' => [
+                Tables\Actions\BulkAction::make('bulk_pack')->label('প্যাক করুন')->icon('heroicon-o-archive-box')->color('success')
+                    ->action(function (\Illuminate\Support\Collection $records) {
+                        $records->each(fn (Order $o) => $o->packed_at ?: $o->update(['packed_at' => now()]));
+                        Notification::make()->title($records->count() . 'টি অর্ডার প্যাক হয়েছে')->success()->send();
+                    })
+                    ->deselectRecordsAfterCompletion(),
+            ],
+            'booking' => [
+                Tables\Actions\BulkAction::make('bulk_book')->label('বুক করুন')->icon('heroicon-o-truck')->color('success')
+                    ->modalHeading('কোন কুরিয়ারে বুক করবেন?')
+                    ->modalSubmitActionLabel('বুক করুন')
+                    ->form([
+                        Forms\Components\Select::make('courier')->label('কুরিয়ার')->required()
+                            ->options(['steadfast' => 'Steadfast', 'pathao' => 'Pathao', 'redx' => 'RedX', 'bahok' => 'Bahok'])
+                            ->default(fn () => static::defaultCourier()),
+                    ])
+                    ->action(fn (\Illuminate\Support\Collection $records, array $data) => self::bulkSendToCourier($records, $data['courier']))
+                    ->deselectRecordsAfterCompletion(),
+            ],
+            default => [],
+        };
+    }
+
     public static function table(Table $table): Table
     {
         $key = static::pageKey();
@@ -543,85 +591,8 @@ class OrderResource extends Resource
                 ->options(['steadfast' => 'Steadfast', 'pathao' => 'Pathao', 'redx' => 'RedX', 'bahok' => 'Bahok']),
         ]), layout: \Filament\Tables\Enums\FiltersLayout::AboveContent)
         ->actions(static::pageActions($key))
-        ->bulkActions([
+        ->bulkActions(array_merge(static::pageBulkActions($key), [
             // অর্ডার সিলেক্ট করলে উপরে এই অ্যাকশনগুলো আসে
-            Tables\Actions\BulkAction::make('bulk_status')
-                ->label('অর্ডার স্ট্যাটাস আপডেট')
-                ->icon('heroicon-o-check-circle')
-                ->color('success')
-                ->form([
-                    Forms\Components\Select::make('status')
-                        ->label('নতুন স্ট্যাটাস')
-                        ->options(self::STATUS_OPTIONS)
-                        ->required(),
-                ])
-                ->action(function (\Illuminate\Support\Collection $records, array $data) {
-                    // একে একে save() — যাতে অর্ডার মডেলের observer/ইভেন্ট (নোটিফিকেশন ইত্যাদি) চলে
-                    $records->each(fn (Order $o) => $o->update(['status' => $data['status']]));
-
-                    Notification::make()->title($records->count() . 'টি অর্ডারের স্ট্যাটাস আপডেট হয়েছে')->success()->send();
-                })
-                ->deselectRecordsAfterCompletion(),
-
-            Tables\Actions\BulkAction::make('bulk_courier_status')
-                ->label('কুরিয়ার স্ট্যাটাস আপডেট')
-                ->icon('heroicon-o-truck')
-                ->color('info')
-                ->form([
-                    Forms\Components\Select::make('courier_status')
-                        ->label('কুরিয়ার স্ট্যাটাস')
-                        ->options(self::COURIER_STATUS_OPTIONS)
-                        ->required(),
-                ])
-                ->action(function (\Illuminate\Support\Collection $records, array $data) {
-                    $records->each(fn (Order $o) => $o->update(['courier_status' => $data['courier_status']]));
-
-                    Notification::make()->title($records->count() . 'টি অর্ডারের কুরিয়ার স্ট্যাটাস আপডেট হয়েছে')->success()->send();
-                })
-                ->deselectRecordsAfterCompletion(),
-
-            Tables\Actions\BulkAction::make('bulk_send_courier')
-                ->label('কুরিয়ারে পাঠান')
-                ->icon('heroicon-o-truck')
-                ->color('info')
-                ->modalHeading('কোন কুরিয়ারে পাঠাবেন?')
-                ->modalSubmitActionLabel('পাঠান')
-                ->form([
-                    Forms\Components\Select::make('courier')
-                        ->label('কুরিয়ার সিলেক্ট করুন')
-                        ->options([
-                            'steadfast' => 'Steadfast',
-                            'pathao' => 'Pathao',
-                            'redx' => 'RedX',
-                            'bahok' => 'Bahok',
-                        ])
-                        ->default(fn () => collect(['steadfast', 'pathao', 'redx', 'bahok'])->first(fn ($c) => (bool) Setting::get($c . '_enabled', false)))
-                        ->required(),
-                ])
-                ->action(fn (\Illuminate\Support\Collection $records, array $data) => self::bulkSendToCourier($records, $data['courier']))
-                ->deselectRecordsAfterCompletion(),
-
-            Tables\Actions\BulkAction::make('bulk_check_status')
-                ->label('কুরিয়ার স্ট্যাটাস চেক')
-                ->icon('heroicon-o-arrow-path')
-                ->color('gray')
-                ->action(function (\Illuminate\Support\Collection $records) {
-                    $done = 0;
-                    foreach ($records->filter(fn (Order $o) => filled($o->courier_name)) as $o) {
-                        $service = match ($o->courier_name) {
-                            'pathao' => app(PathaoService::class),
-                            'redx' => app(RedXService::class),
-                            'bahok' => app(BahokService::class),
-                            default => app(SteadfastService::class),
-                        };
-                        $service->checkStatus($o);
-                        $done++;
-                    }
-
-                    Notification::make()->title($done . 'টি অর্ডারের কুরিয়ার স্ট্যাটাস আপডেট করা হয়েছে')->success()->send();
-                })
-                ->deselectRecordsAfterCompletion(),
-
             Tables\Actions\BulkAction::make('bulk_invoice')
                 ->label('Invoice Print')
                 ->icon('heroicon-o-document-text')
@@ -656,7 +627,7 @@ class OrderResource extends Resource
                 }),
 
             Tables\Actions\DeleteBulkAction::make()->label('')->iconButton()->tooltip('Delete selected'),
-        ])
+        ]))
         ->checkIfRecordIsSelectableUsing(fn () => true);
     }
 
