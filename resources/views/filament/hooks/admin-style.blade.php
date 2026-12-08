@@ -99,12 +99,14 @@
             function apply() { ul.classList.toggle('sb-collapsed', !open); chev.classList.toggle('sb-open', open); }
             apply();
 
+            // capture + stopImmediatePropagation: Filament-এর নিজস্ব click হ্যান্ডলার (মোবাইলে সাইডবার বন্ধ করা) যেন না চলে
             btn.addEventListener('click', function (e) {
                 e.preventDefault();
+                e.stopImmediatePropagation();
                 open = !open;
                 var s = load(); s[label] = open; save(s);
                 apply();
-            });
+            }, true);
         });
     }
 
