@@ -13,6 +13,12 @@ use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 // Shop front-end (public)
+// চ্যাটবট webhook (Meta): CSRF ছাড়া, সিগনেচার দিয়ে যাচাই হয়
+Route::get('/webhook/messenger', [\App\Http\Controllers\ChatWebhookController::class, 'verify']);
+Route::post('/webhook/messenger', [\App\Http\Controllers\ChatWebhookController::class, 'messenger']);
+Route::get('/webhook/whatsapp', [\App\Http\Controllers\ChatWebhookController::class, 'verify']);
+Route::post('/webhook/whatsapp', [\App\Http\Controllers\ChatWebhookController::class, 'whatsapp']);
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('products.show');
 

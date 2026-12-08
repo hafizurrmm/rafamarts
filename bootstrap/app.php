@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->validateCsrfTokens(except: ['webhook/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // নতুন আনপ্যাক করা সাইটে (APP_KEY নেই) যেকোনো পেজ খুললে ইনস্টলারে পাঠায়

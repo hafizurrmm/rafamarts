@@ -77,6 +77,18 @@ class StoreSettings extends Page
             'fb_access_token' => Setting::get('fb_access_token'),
             'fb_test_event_code' => Setting::get('fb_test_event_code'),
 
+            // চ্যাটবট (Messenger / WhatsApp)
+            'bot_enabled' => (bool) Setting::get('bot_enabled', false),
+            'bot_provider' => Setting::get('bot_provider', 'anthropic'),
+            'bot_api_key' => Setting::get('bot_api_key'),
+            'bot_model' => Setting::get('bot_model'),
+            'bot_instructions' => Setting::get('bot_instructions'),
+            'bot_verify_token' => Setting::get('bot_verify_token') ?: \Illuminate\Support\Str::random(24),
+            'fb_app_secret' => Setting::get('fb_app_secret'),
+            'fb_page_token' => Setting::get('fb_page_token'),
+            'wa_token' => Setting::get('wa_token'),
+            'wa_phone_id' => Setting::get('wa_phone_id'),
+
             // Google Tag Manager
             'gtm_enabled' => (bool) Setting::get('gtm_enabled', false),
             'gtm_id' => Setting::get('gtm_id'),
@@ -418,6 +430,42 @@ class StoreSettings extends Page
                                         ->helperText('tagmanager.google.com এ আপনার কন্টেইনারের ID (GTM- দিয়ে শুরু) কপি করুন।')
                                         ->required(fn (callable $get) => (bool) $get('gtm_enabled'))
                                         ->visible(fn (callable $get) => $get('gtm_enabled')),
+                                ])->columns(2),
+                        ]),
+
+                    'chatbot' => Forms\Components\Tabs\Tab::make('চ্যাটবট (Messenger / WhatsApp)')
+                        ->icon('heroicon-o-chat-bubble-left-right')
+                        ->schema([
+                            Forms\Components\Section::make('AI চ্যাটবট')
+                                ->description('কাস্টমার Messenger বা WhatsApp এ মেসেজ করলে AI দাম/স্টক দেখে উত্তর দেবে এবং কনফার্ম পেলে অর্ডার নেবে। অর্ডার সবসময় "পেন্ডিং" হয়ে ঢোকে — আপনি কল করে যাচাই করে কনফার্ম করবেন।')
+                                ->schema([
+                                    Forms\Components\Toggle::make('bot_enabled')->label('চ্যাটবট চালু করুন')->columnSpanFull(),
+                                    Forms\Components\Select::make('bot_provider')->label('AI সার্ভিস')->options(['anthropic' => 'Claude (Anthropic)', 'openai' => 'OpenAI (GPT)'])->live()->required(),
+                                    Forms\Components\TextInput::make('bot_model')->label('মডেল (ঐচ্ছিক)')
+                                        ->placeholder(fn (callable $get) => $get('bot_provider') === 'openai' ? 'gpt-4o-mini' : 'claude-haiku-4-5')
+                                        ->helperText('খালি রাখলে সস্তা ডিফল্ট মডেল ব্যবহার হবে।'),
+                                    Forms\Components\TextInput::make('bot_api_key')->label('AI API Key')->password()->revealable()->columnSpanFull()
+                                        ->helperText('console.anthropic.com বা platform.openai.com থেকে নেওয়া Key। খরচ আপনার ঐ অ্যাকাউন্ট থেকে কাটবে।'),
+                                    Forms\Components\Textarea::make('bot_instructions')->label('অতিরিক্ত নির্দেশনা (ঐচ্ছিক)')->rows(4)->columnSpanFull()
+                                        ->helperText('যেমন: "ডেলিভারি ২-৩ দিনে হয়", "রিটার্ন ৭ দিনের মধ্যে", "ঢাকার ভিতরে ১ দিনে"। এখানে যা লিখবেন বট শুধু সেটাই বলবে — না লিখলে সময়/পলিসি নিয়ে অনুমান করবে না।'),
+                                ])->columns(2),
+
+                            Forms\Components\Section::make('Meta (Facebook) সংযোগ')
+                                ->description('developers.facebook.com এ অ্যাপ বানিয়ে Messenger/WhatsApp প্রোডাক্ট যোগ করুন। Webhook URL ও Verify Token নিচে দেওয়া আছে।')
+                                ->schema([
+                                    Forms\Components\Placeholder::make('wh_urls')->label('Webhook URL')->columnSpanFull()
+                                        ->content(fn () => new \Illuminate\Support\HtmlString(
+                                            'Messenger: <code>' . e(url('/webhook/messenger')) . '</code><br>WhatsApp: <code>' . e(url('/webhook/whatsapp')) . '</code>'
+                                        )),
+                                    Forms\Components\TextInput::make('bot_verify_token')->label('Verify Token')
+                                        ->helperText('Meta এ Webhook সেভ করার সময় এই লেখাটাই দিন (যেকোনো গোপন শব্দও দিতে পারেন)।'),
+                                    Forms\Components\TextInput::make('fb_app_secret')->label('App Secret')->password()->revealable()
+                                        ->helperText('অ্যাপ সেটিংস > Basic > App Secret। এটা ছাড়া কোনো মেসেজ গ্রহণ হবে না (নিরাপত্তার জন্য)।'),
+                                    Forms\Components\TextInput::make('fb_page_token')->label('Messenger Page Access Token')->password()->revealable()
+                                        ->helperText('Messenger > Access Tokens থেকে পেজ সিলেক্ট করে Generate।'),
+                                    Forms\Components\TextInput::make('wa_token')->label('WhatsApp Access Token')->password()->revealable()
+                                        ->helperText('স্থায়ী (System User) টোকেন দিন, নইলে ২৪ ঘণ্টায় মেয়াদ শেষ হয়।'),
+                                    Forms\Components\TextInput::make('wa_phone_id')->label('WhatsApp Phone Number ID'),
                                 ])->columns(2),
                         ]),
 
