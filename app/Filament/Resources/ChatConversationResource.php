@@ -25,7 +25,9 @@ class ChatConversationResource extends Resource
 
     protected static ?int $navigationSort = 30;
 
-    protected static ?string $modelLabel = 'কথোপকথন';
+    protected static ?string $modelLabel = 'চ্যাট কথোপকথন';
+
+    protected static ?string $pluralModelLabel = 'চ্যাট কথোপকথন';
 
     public static function canCreate(): bool
     {
@@ -44,6 +46,9 @@ class ChatConversationResource extends Resource
         return $table
             ->defaultSort('last_message_at', 'desc')
             ->poll('30s')
+            ->searchPlaceholder('নাম বা আইডি দিয়ে খুঁজুন')
+            ->emptyStateHeading('এখনো কোনো চ্যাট আসেনি')
+            ->emptyStateDescription('কাস্টমার Messenger বা WhatsApp এ মেসেজ করলে এখানে দেখা যাবে। চ্যাটবট সেটিংসে চালু করে Meta সংযোগ দিন।')
             ->columns([
                 Tables\Columns\TextColumn::make('channel')->label('চ্যানেল')->badge()
                     ->formatStateUsing(fn ($state) => $state === 'whatsapp' ? 'WhatsApp' : 'Messenger'),
