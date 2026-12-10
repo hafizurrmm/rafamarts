@@ -66,6 +66,26 @@ class Setting extends Model
     {
         $items = array_values(static::getArray('feature_items'));
 
+        // আগের ইংরেজি ডিফল্ট লেখা সেভ হয়ে থাকলে বাংলায় দেখাও
+        $bn = [
+            'Cash On Delivery' => 'ক্যাশ অন ডেলিভারি',
+            'Door to Door Delivery' => 'ঘরে বসে পণ্য বুঝে নিন',
+            'Online Support 24/7' => 'অনলাইন সাপোর্ট ২৪/৭',
+            'Support online 24 hours a day' => 'দিনে ২৪ ঘণ্টা অনলাইনে পাশে আছি',
+            'Best Price Guarantee' => 'সেরা দামের নিশ্চয়তা',
+            'Great Quality, Best Price' => 'ভালো মান, সেরা দাম',
+            'Exclusive Discount' => 'বিশেষ ছাড়',
+            'Order 2 items get free delivery' => '২টি পণ্য অর্ডারে ডেলিভারি ফ্রি',
+        ];
+        foreach ($items as &$it) {
+            foreach (['title', 'subtitle'] as $k) {
+                if (isset($it[$k], $bn[$it[$k]])) {
+                    $it[$k] = $bn[$it[$k]];
+                }
+            }
+        }
+        unset($it);
+
         return $items ?: [
             ['icon' => 'truck', 'title' => 'ক্যাশ অন ডেলিভারি', 'subtitle' => 'পণ্য হাতে পেয়ে টাকা দিন'],
             ['icon' => 'refresh', 'title' => 'সহজ রিটার্ন', 'subtitle' => '[আপনার রিটার্ন নীতি]'],

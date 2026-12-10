@@ -82,14 +82,14 @@
                     <h1 class="text-3xl md:text-5xl font-extrabold mb-2">{{ \App\Models\Setting::get('site_name', config('shop.name')) }}</h1>
                     <p class="text-lg md:text-xl text-gray-200 mb-4">— {{ config('shop.tagline') }} —</p>
                     <div class="flex flex-wrap gap-4 text-sm">
-                        <span>✅ Trusted Quality</span>
-                        <span>🚚 Fast Delivery</span>
-                        <span>🏆 Best Prices</span>
-                        <span>💬 Dedicated Support</span>
+                        <span>✅ বিশ্বস্ত মান</span>
+                        <span>🚚 দ্রুত ডেলিভারি</span>
+                        <span>🏆 সেরা দাম</span>
+                        <span>💬 নিয়মিত সাপোর্ট</span>
                     </div>
                 </div>
                 <a href="#all-products" class="bg-white brand-text font-bold px-6 py-3 rounded-full shadow hover:bg-gray-50 transition">
-                    🛒 SHOP NOW
+                    🛒 এখনই কিনুন
                 </a>
             </div>
         @endif
