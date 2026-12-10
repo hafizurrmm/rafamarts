@@ -58,6 +58,8 @@ class Setting extends Model
         'gift' => 'গিফট',
         'clock' => 'ঘড়ি',
         'heart' => 'হার্ট',
+        'refresh' => 'রিফ্রেশ (রিটার্ন)',
+        'headset' => 'হেডসেট (গ্রাহক সহায়তা)',
     ];
 
     public static function featureItems(): array
@@ -65,10 +67,10 @@ class Setting extends Model
         $items = array_values(static::getArray('feature_items'));
 
         return $items ?: [
-            ['icon' => 'truck', 'title' => 'Cash On Delivery', 'subtitle' => 'Door to Door Delivery'],
-            ['icon' => 'phone', 'title' => 'Online Support 24/7', 'subtitle' => 'Support online 24 hours a day'],
-            ['icon' => 'card', 'title' => 'Best Price Guarantee', 'subtitle' => 'Great Quality, Best Price'],
-            ['icon' => 'tag', 'title' => 'Exclusive Discount', 'subtitle' => 'Order 2 items get free delivery'],
+            ['icon' => 'truck', 'title' => 'ক্যাশ অন ডেলিভারি', 'subtitle' => 'পণ্য হাতে পেয়ে টাকা দিন'],
+            ['icon' => 'refresh', 'title' => 'সহজ রিটার্ন', 'subtitle' => '[আপনার রিটার্ন নীতি]'],
+            ['icon' => 'shield', 'title' => 'নিরাপদ পেমেন্ট', 'subtitle' => 'বিকাশ, নগদ ও কার্ড'],
+            ['icon' => 'headset', 'title' => 'গ্রাহক সহায়তা', 'subtitle' => '[সময়: সকাল–রাত]'],
         ];
     }
 }

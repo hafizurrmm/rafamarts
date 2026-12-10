@@ -7,7 +7,11 @@ $paths = [
     'shield' => 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
     'gift' => 'M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z',
     'clock' => 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z',
+    'refresh' => 'M16.023 9.348h4.992V4.356M2.985 19.644v-4.992h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182',
+    'headset' => 'M3 13.5v-1.5a9 9 0 1118 0v1.5M3 13.5a1.5 1.5 0 011.5-1.5h.75a.75.75 0 01.75.75v4.5a.75.75 0 01-.75.75H4.5A1.5 1.5 0 013 16.5v-3zm18 0a1.5 1.5 0 00-1.5-1.5h-.75a.75.75 0 00-.75.75v4.5c0 .414.336.75.75.75h.75a1.5 1.5 0 001.5-1.5v-3zM18 19.5c0 1.243-2.686 2.25-6 2.25',
     'heart' => 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
 ];
 @endphp
-<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 md:w-10 md:h-10 shrink-0 brand-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $paths[$icon] ?? $paths['tag'] }}"/></svg>
+<span class="brand-text shrink-0 inline-flex items-center justify-center w-11 h-11 md:w-12 md:h-12 rounded-xl" style="background: color-mix(in srgb, currentColor 10%, white)">
+<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $paths[$icon] ?? $paths['tag'] }}"/></svg>
+</span>
