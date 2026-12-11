@@ -377,72 +377,101 @@
         ]);
         $fbCats = \App\Models\Category::where('is_active', true)->orderBy('sort_order')->limit(6)->get(['name', 'slug']);
     @endphp
+    @php
+        $fbIcons = [
+            'Facebook' => '<path fill="currentColor" d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/>',
+            'Instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>',
+            'YouTube' => '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M10 9.2v5.6l4.8-2.8z"/>',
+            'TikTok' => '<path fill="currentColor" d="M16.6 3h-3.1v12.4a2.59 2.59 0 11-1.86-2.48V9.78a5.7 5.7 0 105 5.65V9.2a7.3 7.3 0 004.26 1.36V7.5A4.3 4.3 0 0116.6 3z"/>',
+        ];
+        $fbTel = $hotline ? preg_replace('/[^0-9+]/', '', $hotline) : null;
+        $fbWa = $whatsapp ? ($waDigits ?? preg_replace('/\D/', '', $whatsapp)) : null;
+    @endphp
     <footer class="brand-bg-secondary text-gray-300 mt-10 pb-16 md:pb-0">
-        <div class="max-w-7xl mx-auto px-4 pt-10 pb-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+        <div class="max-w-7xl mx-auto px-5 pt-10 pb-8 grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-12 text-sm">
+
             {{-- ব্র্যান্ড --}}
-            <div>
+            <div class="col-span-2 lg:col-span-4">
                 @if($siteLogo)
-                    <img src="{{ asset('storage/' . $siteLogo) }}" alt="{{ $siteName }}" class="h-10 w-auto mb-3 bg-white rounded p-1" loading="lazy">
+                    <img src="{{ asset('storage/' . $siteLogo) }}" alt="{{ $siteName }}" class="h-11 w-auto mb-4 bg-white rounded-lg p-1.5" loading="lazy">
                 @else
-                    <div class="text-xl font-extrabold text-white mb-3">{{ $siteName }}</div>
+                    <div class="text-2xl font-extrabold text-white mb-3">{{ $siteName }}</div>
                 @endif
-                <p class="leading-relaxed text-gray-400">{{ $fbAbout ?: config('shop.tagline') }}</p>
+                <p class="leading-relaxed text-gray-300/80 max-w-sm">{{ $fbAbout ?: config('shop.tagline') }}</p>
+
+                @if($fbTel || $fbWa)
+                    <div class="flex flex-wrap gap-2.5 mt-5">
+                        @if($fbTel)
+                            <a href="tel:{{ $fbTel }}" class="inline-flex items-center gap-2 bg-white text-gray-900 font-semibold rounded-full px-4 py-2.5 shadow-sm hover:bg-gray-100 transition">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                                {{ $hotline }}
+                            </a>
+                        @endif
+                        @if($fbWa)
+                            <a href="https://wa.me/{{ $fbWa }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-white font-semibold rounded-full px-4 py-2.5 shadow-sm hover:opacity-90 transition" style="background:#25D366">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.464 3.488A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                WhatsApp
+                            </a>
+                        @endif
+                    </div>
+                @endif
+
                 @if(count($fbSocial))
-                    <div class="flex flex-wrap gap-2 mt-4">
+                    <div class="flex gap-2.5 mt-5">
                         @foreach($fbSocial as $label => $url)
-                            <a href="{{ $url }}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border border-white/20 text-xs hover:bg-white/10 hover:text-white transition">{{ $label }}</a>
+                            <a href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $label }}"
+                               class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white hover:text-gray-900 transition">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24">{!! $fbIcons[$label] ?? '' !!}</svg>
+                            </a>
                         @endforeach
                     </div>
                 @endif
             </div>
 
             {{-- দরকারি লিংক --}}
-            <div>
-                <h3 class="text-white font-bold mb-3">দরকারি লিংক</h3>
-                <ul class="space-y-2">
-                    <li><a href="{{ route('home') }}" class="hover:text-white">হোম</a></li>
+            <div class="lg:col-span-2 lg:col-start-6">
+                <h3 class="text-white font-bold text-base mb-4 pb-2 border-b border-white/15 inline-block pr-6">দরকারি লিংক</h3>
+                <ul class="space-y-2.5">
+                    <li><a href="{{ route('home') }}" class="hover:text-white hover:underline underline-offset-4">হোম</a></li>
                     @if(\App\Support\Ui::on('track'))
-                        <li><a href="{{ route('track.show') }}" class="hover:text-white">{{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}</a></li>
+                        <li><a href="{{ route('track.show') }}" class="hover:text-white hover:underline underline-offset-4">{{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}</a></li>
                     @endif
                     @foreach($footerMenu ?? [] as $item)
-                        <li><a href="{{ $item['url'] }}" @if($item['new_tab']) target="_blank" rel="noopener" @endif class="hover:text-white">{{ $item['label'] }}</a></li>
+                        <li><a href="{{ $item['url'] }}" @if($item['new_tab']) target="_blank" rel="noopener" @endif class="hover:text-white hover:underline underline-offset-4">{{ $item['label'] }}</a></li>
                     @endforeach
                 </ul>
             </div>
 
             {{-- ক্যাটাগরি --}}
-            <div>
-                <h3 class="text-white font-bold mb-3">ক্যাটাগরি</h3>
-                <ul class="space-y-2">
-                    @forelse($fbCats as $c)
-                        <li><a href="{{ route('home', ['category' => $c->slug]) }}" class="hover:text-white">{{ $c->name }}</a></li>
-                    @empty
-                        <li class="text-gray-500">—</li>
-                    @endforelse
+            <div class="lg:col-span-3">
+                <h3 class="text-white font-bold text-base mb-4 pb-2 border-b border-white/15 inline-block pr-6">ক্যাটাগরি</h3>
+                <ul class="space-y-2.5">
+                    @foreach($fbCats as $c)
+                        <li><a href="{{ route('home', ['category' => $c->slug]) }}" class="hover:text-white hover:underline underline-offset-4 line-clamp-1">{{ $c->name }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 
-            {{-- যোগাযোগ --}}
-            <div>
-                <h3 class="text-white font-bold mb-3">যোগাযোগ</h3>
-                <ul class="space-y-2">
-                    @if($hotline)<li>📞 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hover:text-white">{{ $hotline }}</a></li>@endif
-                    @if($whatsapp)<li>💬 <a href="https://wa.me/{{ $waDigits ?? preg_replace('/\D/', '', $whatsapp) }}" target="_blank" rel="noopener" class="hover:text-white">হোয়াটসঅ্যাপে মেসেজ করুন</a></li>@endif
-                    @if($fbEmail)<li>✉️ <a href="mailto:{{ $fbEmail }}" class="hover:text-white">{{ $fbEmail }}</a></li>@endif
-                    @if($fbAddr)<li>📍 {{ $fbAddr }}</li>@endif
-                    @if(!$hotline && !$whatsapp && !$fbEmail && !$fbAddr)<li class="text-gray-500">—</li>@endif
-                </ul>
-            </div>
+            {{-- ইমেইল / ঠিকানা (থাকলে) --}}
+            @if($fbEmail || $fbAddr)
+                <div class="col-span-2 lg:col-span-3 lg:col-start-10 lg:row-start-1">
+                    <h3 class="text-white font-bold text-base mb-4 pb-2 border-b border-white/15 inline-block pr-6">যোগাযোগ</h3>
+                    <ul class="space-y-3">
+                        @if($fbAddr)<li class="flex gap-2.5"><span>📍</span><span class="leading-snug">{{ $fbAddr }}</span></li>@endif
+                        @if($fbEmail)<li class="flex gap-2.5"><span>✉️</span><a href="mailto:{{ $fbEmail }}" class="hover:text-white break-all">{{ $fbEmail }}</a></li>@endif
+                    </ul>
+                </div>
+            @endif
         </div>
 
-        <div class="border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-400">
-                <div>&copy; {{ date('Y') }} {{ $siteName }}। সর্বস্বত্ব সংরক্ষিত।</div>
+        <div class="border-t border-white/10 bg-black/10">
+            <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-300/80">
+                <div class="text-center">&copy; {{ date('Y') }} {{ $siteName }}। সর্বস্বত্ব সংরক্ষিত।</div>
                 @if(count($fbPays))
-                    <div class="flex flex-wrap justify-center gap-2">
+                    <div class="flex flex-wrap justify-center items-center gap-2">
                         <span class="opacity-70">পেমেন্ট:</span>
                         @foreach($fbPays as $pay)
-                            <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">{{ $pay }}</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/10 text-gray-100">{{ $pay }}</span>
                         @endforeach
                     </div>
                 @endif
