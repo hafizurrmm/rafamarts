@@ -47,6 +47,13 @@ class StoreSettings extends Page
             'hotline_number' => Setting::get('hotline_number'),
             'whatsapp_number' => Setting::get('whatsapp_number'),
             'facebook_url' => Setting::get('facebook_url'),
+            'instagram_url' => Setting::get('instagram_url'),
+            'youtube_url' => Setting::get('youtube_url'),
+            'tiktok_url' => Setting::get('tiktok_url'),
+            'contact_email' => Setting::get('contact_email'),
+            'contact_address' => Setting::get('contact_address'),
+            'footer_about' => Setting::get('footer_about'),
+            'footer_payments' => Setting::get('footer_payments', 'বিকাশ, নগদ, রকেট, ক্যাশ অন ডেলিভারি'),
             'features_enabled' => (bool) Setting::get('features_enabled', true),
             'admin_theme' => \App\Support\Ui::adminTheme(),
             'ui_wishlist' => \App\Support\Ui::on('wishlist'),
@@ -282,6 +289,13 @@ class StoreSettings extends Page
                                 ->itemLabel(fn (array $state) => $state['title'] ?? null)
                                 ->columnSpanFull(),
                             Forms\Components\TextInput::make('facebook_url')->label('Facebook Page URL')->url(),
+                            Forms\Components\TextInput::make('instagram_url')->label('Instagram URL (ফুটার)')->url(),
+                            Forms\Components\TextInput::make('youtube_url')->label('YouTube URL (ফুটার)')->url(),
+                            Forms\Components\TextInput::make('tiktok_url')->label('TikTok URL (ফুটার)')->url(),
+                            Forms\Components\TextInput::make('contact_email')->label('ইমেইল (ফুটার)')->email(),
+                            Forms\Components\TextInput::make('contact_address')->label('ঠিকানা (ফুটার)'),
+                            Forms\Components\Textarea::make('footer_about')->label('ফুটারের সংক্ষিপ্ত পরিচিতি')->rows(2)->maxLength(200)->columnSpanFull(),
+                            Forms\Components\TextInput::make('footer_payments')->label('ফুটারে পেমেন্ট মাধ্যম (কমা দিয়ে লিখুন)')->columnSpanFull(),
                             Forms\Components\Textarea::make('site_description')
                                 ->label('সাইট বর্ণনা (SEO / Facebook লিংক প্রিভিউ)')
                                 ->helperText('গুগল সার্চ এবং ফেসবুকে লিংক শেয়ার করলে এই লেখাটা দেখাবে। ১৫০-১৬০ অক্ষরের মধ্যে রাখুন।')

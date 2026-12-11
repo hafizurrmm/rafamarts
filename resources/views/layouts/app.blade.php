@@ -364,22 +364,89 @@
         </a>
     @endif
 
+    @php
+        $fbAbout = \App\Models\Setting::get('footer_about');
+        $fbEmail = \App\Models\Setting::get('contact_email');
+        $fbAddr = \App\Models\Setting::get('contact_address');
+        $fbPays = array_filter(array_map('trim', explode(',', (string) \App\Models\Setting::get('footer_payments', 'বিকাশ, নগদ, রকেট, ক্যাশ অন ডেলিভারি'))));
+        $fbSocial = array_filter([
+            'Facebook' => $facebookUrl,
+            'Instagram' => \App\Models\Setting::get('instagram_url'),
+            'YouTube' => \App\Models\Setting::get('youtube_url'),
+            'TikTok' => \App\Models\Setting::get('tiktok_url'),
+        ]);
+        $fbCats = \App\Models\Category::where('is_active', true)->orderBy('sort_order')->limit(6)->get(['name', 'slug']);
+    @endphp
     <footer class="brand-bg-secondary text-gray-300 mt-10 pb-16 md:pb-0">
-        <div class="max-w-7xl mx-auto px-4 py-8 text-center text-sm space-y-2">
-            @if(!empty($footerMenu))
-                <nav class="flex flex-wrap justify-center gap-x-5 gap-y-2 pb-3">
-                    @foreach($footerMenu as $item)
-                        <a href="{{ $item['url'] }}" @if($item['new_tab']) target="_blank" rel="noopener" @endif class="hover:text-white">{{ $item['label'] }}</a>
+        <div class="max-w-7xl mx-auto px-4 pt-10 pb-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+            {{-- ব্র্যান্ড --}}
+            <div>
+                @if($siteLogo)
+                    <img src="{{ asset('storage/' . $siteLogo) }}" alt="{{ $siteName }}" class="h-10 w-auto mb-3 bg-white rounded p-1" loading="lazy">
+                @else
+                    <div class="text-xl font-extrabold text-white mb-3">{{ $siteName }}</div>
+                @endif
+                <p class="leading-relaxed text-gray-400">{{ $fbAbout ?: config('shop.tagline') }}</p>
+                @if(count($fbSocial))
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        @foreach($fbSocial as $label => $url)
+                            <a href="{{ $url }}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full border border-white/20 text-xs hover:bg-white/10 hover:text-white transition">{{ $label }}</a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            {{-- দরকারি লিংক --}}
+            <div>
+                <h3 class="text-white font-bold mb-3">দরকারি লিংক</h3>
+                <ul class="space-y-2">
+                    <li><a href="{{ route('home') }}" class="hover:text-white">হোম</a></li>
+                    @if(\App\Support\Ui::on('track'))
+                        <li><a href="{{ route('track.show') }}" class="hover:text-white">{{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}</a></li>
+                    @endif
+                    @foreach($footerMenu ?? [] as $item)
+                        <li><a href="{{ $item['url'] }}" @if($item['new_tab']) target="_blank" rel="noopener" @endif class="hover:text-white">{{ $item['label'] }}</a></li>
                     @endforeach
-                </nav>
-            @endif
-            @if(\App\Support\Ui::on('track'))
-                <div><a href="{{ route('track.show') }}" class="hover:text-white">📦 {{ \App\Models\Setting::get('txt_track_order') ?: 'অর্ডার ট্র্যাক করুন' }}</a></div>
-            @endif
-            @if($facebookUrl)
-                <div><a href="{{ $facebookUrl }}" target="_blank" class="hover:text-white">📘 Facebook Page</a></div>
-            @endif
-            <div>&copy; {{ date('Y') }} {{ $siteName }}. All rights reserved.</div>
+                </ul>
+            </div>
+
+            {{-- ক্যাটাগরি --}}
+            <div>
+                <h3 class="text-white font-bold mb-3">ক্যাটাগরি</h3>
+                <ul class="space-y-2">
+                    @forelse($fbCats as $c)
+                        <li><a href="{{ route('home', ['category' => $c->slug]) }}" class="hover:text-white">{{ $c->name }}</a></li>
+                    @empty
+                        <li class="text-gray-500">—</li>
+                    @endforelse
+                </ul>
+            </div>
+
+            {{-- যোগাযোগ --}}
+            <div>
+                <h3 class="text-white font-bold mb-3">যোগাযোগ</h3>
+                <ul class="space-y-2">
+                    @if($hotline)<li>📞 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $hotline) }}" class="hover:text-white">{{ $hotline }}</a></li>@endif
+                    @if($whatsapp)<li>💬 <a href="https://wa.me/{{ $waDigits ?? preg_replace('/\D/', '', $whatsapp) }}" target="_blank" rel="noopener" class="hover:text-white">হোয়াটসঅ্যাপে মেসেজ করুন</a></li>@endif
+                    @if($fbEmail)<li>✉️ <a href="mailto:{{ $fbEmail }}" class="hover:text-white">{{ $fbEmail }}</a></li>@endif
+                    @if($fbAddr)<li>📍 {{ $fbAddr }}</li>@endif
+                    @if(!$hotline && !$whatsapp && !$fbEmail && !$fbAddr)<li class="text-gray-500">—</li>@endif
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+                <div>&copy; {{ date('Y') }} {{ $siteName }}। সর্বস্বত্ব সংরক্ষিত।</div>
+                @if(count($fbPays))
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <span class="opacity-70">পেমেন্ট:</span>
+                        @foreach($fbPays as $pay)
+                            <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">{{ $pay }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
         </div>
     </footer>
 
