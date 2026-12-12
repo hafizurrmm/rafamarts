@@ -435,7 +435,7 @@
             </div>
 
             {{-- ৩. তথ্য ও সাহায্য --}}
-            <div class="lg:col-span-3">
+            <div class="lg:col-span-2 lg:col-start-8">
                 <h3 class="text-xs font-semibold text-gray-100/60 mb-4">তথ্য ও সাহায্য</h3>
                 <ul class="space-y-3">
                     @if(\App\Support\Ui::on('track'))
@@ -448,7 +448,7 @@
             </div>
 
             {{-- ৪. আমাদের সাথে থাকুন + পেমেন্ট --}}
-            <div class="col-span-2 lg:col-span-3 lg:col-start-10 lg:row-start-1">
+            <div class="col-span-2 lg:col-span-3 lg:col-start-10">
                 @if(count($fbSocial))
                     <h3 class="text-xs font-semibold text-gray-100/60 mb-4">আমাদের সাথে থাকুন</h3>
                     <ul class="space-y-3">
