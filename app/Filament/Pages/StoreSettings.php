@@ -47,6 +47,7 @@ class StoreSettings extends Page
             'hotline_number' => Setting::get('hotline_number'),
             'whatsapp_number' => Setting::get('whatsapp_number'),
             'facebook_url' => Setting::get('facebook_url'),
+            'container_width' => Setting::get('container_width', '1280'),
             'instagram_url' => Setting::get('instagram_url'),
             'youtube_url' => Setting::get('youtube_url'),
             'tiktok_url' => Setting::get('tiktok_url'),
@@ -195,6 +196,22 @@ class StoreSettings extends Page
                                         ])
                                         ->default('ocean')
                                         ->inline(false),
+                                ]),
+                            Forms\Components\Section::make('সাইটের কন্টেইনার প্রস্থ')
+                                ->description('হেডার, মেনু, পেজের কনটেন্ট ও ফুটার — সবকিছুর সর্বোচ্চ প্রস্থ। বড় মনিটরে সাইট কত চওড়া দেখাবে তা এখান থেকে ঠিক করুন। মোবাইলে কোনো পরিবর্তন হয় না।')
+                                ->schema([
+                                    Forms\Components\Select::make('container_width')
+                                        ->label('কন্টেইনার প্রস্থ')
+                                        ->native(false)
+                                        ->options([
+                                            '1152' => 'সংকীর্ণ — ১১৫২px',
+                                            '1280' => 'স্ট্যান্ডার্ড — ১২৮০px (ডিফল্ট)',
+                                            '1440' => 'চওড়া — ১৪৪০px',
+                                            '1536' => 'অতি চওড়া — ১৫৩৬px',
+                                            '100%' => 'ফুল উইডথ (পুরো স্ক্রিন)',
+                                        ])
+                                        ->default('1280')
+                                        ->selectablePlaceholder(false),
                                 ]),
                             Forms\Components\Section::make('সাইটের কোন অংশ দেখাবে / লুকাবে')
                                 ->description('বন্ধ করলে ওই অংশ কাস্টমারের সাইট থেকে সম্পূর্ণ লুকিয়ে যাবে (হেডার, মোবাইল মেনু ও সংশ্লিষ্ট পেজসহ)।')

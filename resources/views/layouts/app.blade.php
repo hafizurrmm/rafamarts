@@ -59,6 +59,8 @@
 
     <style>
         body { font-family: 'Hind Siliguri', sans-serif; }
+        /* Settings → সাধারণ → কন্টেইনার প্রস্থ */
+        .max-w-7xl { max-width: {{ in_array((string) \App\Models\Setting::get('container_width', '1280'), ['1152','1280','1440','1536'], true) ? \App\Models\Setting::get('container_width', '1280') . 'px' : (\App\Models\Setting::get('container_width') === '100%' ? '100%' : '1280px') }}; }
 
         :root {
             --brand-primary: {{ $primaryColor }};
