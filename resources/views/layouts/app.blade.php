@@ -136,6 +136,19 @@
         }
         $navHasChildren = collect($navItems)->contains(fn ($i) => !empty($i['children']));
         $footerMenu = \App\Models\Menu::tree('footer');
+        // ফুটার মেনু ফাঁকা থাকলে ডিফল্ট পেজগুলো (প্রকাশিত থাকলে) দেখাও
+        if (empty($footerMenu)) {
+            try {
+                $footerMenu = \App\Models\Page::where('is_published', true)
+                    ->whereIn('slug', ['about', 'privacy', 'return-policy', 'terms'])
+                    ->get(['title', 'slug'])
+                    ->sortBy(fn ($p) => array_search($p->slug, ['about', 'privacy', 'return-policy', 'terms']))
+                    ->map(fn ($p) => ['label' => $p->title, 'url' => url('/' . $p->slug), 'new_tab' => false, 'children' => []])
+                    ->values()->all();
+            } catch (\Throwable $e) {
+                $footerMenu = [];
+            }
+        }
     @endphp
 
     {{-- Top header: logo, search, phone, cart --}}
