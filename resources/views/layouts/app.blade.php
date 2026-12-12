@@ -388,7 +388,7 @@
         $fbWa = $whatsapp ? ($waDigits ?? preg_replace('/\D/', '', $whatsapp)) : null;
     @endphp
 <footer class="brand-bg-secondary text-gray-100 mt-10 pb-16 md:pb-0">
-        <div class="max-w-6xl mx-auto px-5 pt-12 pb-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-x-10 text-sm">
+        <div class="max-w-7xl mx-auto px-4 pt-12 pb-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-x-10 text-sm">
 
             {{-- ১. ব্র্যান্ড --}}
             <div class="col-span-2 lg:col-span-4">
@@ -468,7 +468,7 @@
             </div>
         </div>
 
-        <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-7xl mx-auto px-4">
             <div class="border-t border-white/15 py-6 text-xs text-gray-100/70 text-center md:text-left">
                 &copy; {{ date('Y') }} {{ $siteName }}। সর্বস্বত্ব সংরক্ষিত।
             </div>
