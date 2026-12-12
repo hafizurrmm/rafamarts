@@ -484,7 +484,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4">
-            <div class="border-t border-white/15 py-6 text-xs text-gray-100/70 text-center md:text-left">
+            <div class="border-t border-white/15 py-6 text-xs text-gray-100/70 text-center">
                 &copy; {{ date('Y') }} {{ $siteName }}। সর্বস্বত্ব সংরক্ষিত।
             </div>
         </div>
